@@ -3,16 +3,39 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Trophy, Globe, Sword, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
+import { Trophy, Globe, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
 import { PlayerProfileDialog } from "./PlayerProfileDialog";
+
+import axeIcon from "@assets/axe_1771022221593.png";
+import maceIcon from "@assets/mace_1771022221593.png";
+import nethopIcon from "@assets/nethop_1771022221593.png";
+import potIcon from "@assets/pot_1771022221593.png";
+import smpIcon from "@assets/smp_1771022221593.png";
+import swordIcon from "@assets/sword_1771022221594.png";
+import uhcIcon from "@assets/uhc_1771022221594.png";
+import v2v2Icon from "@assets/2v2_1771022221594.png";
+import overallIcon from "@assets/overall_1771022221595.png";
+import vanillaIcon from "@assets/vanilla_1771022221595.png";
 
 const RANK_POINTS = {
   'HT1': 60, 'LT1': 45, 'HT2': 30, 'LT2': 20, 'HT3': 10,
   'LT3': 6, 'HT4': 4, 'LT4': 3, 'HT5': 2, 'LT5': 1
 } as const;
 
+const AssetMap: Record<string, string> = {
+  "axe": axeIcon,
+  "mace": maceIcon,
+  "nethop": nethopIcon,
+  "pot": potIcon,
+  "smp": smpIcon,
+  "sword": swordIcon,
+  "uhc": uhcIcon,
+  "2v2": v2v2Icon,
+  "overall": overallIcon,
+  "vanilla": vanillaIcon,
+};
+
 const IconMap: Record<string, React.ElementType> = {
-  "sword": Sword,
   "shield": Shield,
   "skull": Skull,
   "zap": Zap,
@@ -118,13 +141,18 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
 
           <div className="md:col-span-6 flex flex-wrap gap-2 justify-end">
             {player.rankings.slice(0, 5).map((ranking) => {
+              const assetIcon = AssetMap[ranking.category.icon];
               const Icon = IconMap[ranking.category.icon] || Globe;
               return (
                 <div 
                   key={ranking.id} 
                   className="flex items-center gap-1.5 bg-background/50 pl-1.5 pr-2 py-1 rounded border border-white/5 hover:border-white/10 transition-colors"
                 >
-                  <Icon className="w-3 h-3 text-primary/70" />
+                  {assetIcon ? (
+                    <img src={assetIcon} alt={ranking.category.name} className="w-3 h-3 object-contain" />
+                  ) : (
+                    <Icon className="w-3 h-3 text-primary/70" />
+                  )}
                   <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">
                     {ranking.category.slug.substring(0, 3)}
                   </span>

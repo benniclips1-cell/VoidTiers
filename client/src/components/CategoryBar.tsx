@@ -4,11 +4,33 @@ import {
   Crown, Heart, Globe, Box, Flame 
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
 
-// Map icon strings from DB to Lucide components
+import axeIcon from "@assets/axe_1771022221593.png";
+import maceIcon from "@assets/mace_1771022221593.png";
+import nethopIcon from "@assets/nethop_1771022221593.png";
+import potIcon from "@assets/pot_1771022221593.png";
+import smpIcon from "@assets/smp_1771022221593.png";
+import swordIcon from "@assets/sword_1771022221594.png";
+import uhcIcon from "@assets/uhc_1771022221594.png";
+import v2v2Icon from "@assets/2v2_1771022221594.png";
+import overallIcon from "@assets/overall_1771022221595.png";
+import vanillaIcon from "@assets/vanilla_1771022221595.png";
+
+// Map icon strings from DB to Lucide components or Assets
+const AssetMap: Record<string, string> = {
+  "axe": axeIcon,
+  "mace": maceIcon,
+  "nethop": nethopIcon,
+  "pot": potIcon,
+  "smp": smpIcon,
+  "sword": swordIcon,
+  "uhc": uhcIcon,
+  "2v2": v2v2Icon,
+  "overall": overallIcon,
+  "vanilla": vanillaIcon,
+};
+
 const IconMap: Record<string, React.ElementType> = {
-  "sword": Sword,
   "shield": Shield,
   "skull": Skull,
   "zap": Zap,
@@ -38,7 +60,8 @@ export function CategoryBar({
       <div className="container mx-auto px-4">
         <div className="flex items-center gap-1 h-14 min-w-max">
           {categories.map((category) => {
-            const isImageUrl = category.icon.startsWith('http') || category.icon.startsWith('/') || category.icon.endsWith('.png');
+            const assetIcon = AssetMap[category.icon];
+            const isImageUrl = !!assetIcon || category.icon.startsWith('http') || category.icon.startsWith('/') || category.icon.endsWith('.png');
             const isActive = activeCategory === category.slug;
             
             return (
@@ -53,7 +76,7 @@ export function CategoryBar({
                 )}
               >
                 {isImageUrl ? (
-                  <img src={category.icon} alt={category.name} className="w-5 h-5 object-contain" />
+                  <img src={assetIcon || category.icon} alt={category.name} className="w-5 h-5 object-contain" />
                 ) : (
                   (() => {
                     const Icon = IconMap[category.icon] || Globe;

@@ -9,15 +9,38 @@ import {
   DialogClose
 } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { Trophy, Globe, X, ExternalLink, Sword, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
+import { Trophy, Globe, X, ExternalLink, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
+
+import axeIcon from "@assets/axe_1771022221593.png";
+import maceIcon from "@assets/mace_1771022221593.png";
+import nethopIcon from "@assets/nethop_1771022221593.png";
+import potIcon from "@assets/pot_1771022221593.png";
+import smpIcon from "@assets/smp_1771022221593.png";
+import swordIcon from "@assets/sword_1771022221594.png";
+import uhcIcon from "@assets/uhc_1771022221594.png";
+import v2v2Icon from "@assets/2v2_1771022221594.png";
+import overallIcon from "@assets/overall_1771022221595.png";
+import vanillaIcon from "@assets/vanilla_1771022221595.png";
 
 const RANK_POINTS = {
   'HT1': 60, 'LT1': 45, 'HT2': 30, 'LT2': 20, 'HT3': 10,
   'LT3': 6, 'HT4': 4, 'LT4': 3, 'HT5': 2, 'LT5': 1
 } as const;
 
+const AssetMap: Record<string, string> = {
+  "axe": axeIcon,
+  "mace": maceIcon,
+  "nethop": nethopIcon,
+  "pot": potIcon,
+  "smp": smpIcon,
+  "sword": swordIcon,
+  "uhc": uhcIcon,
+  "2v2": v2v2Icon,
+  "overall": overallIcon,
+  "vanilla": vanillaIcon,
+};
+
 const IconMap: Record<string, React.ElementType> = {
-  "sword": Sword,
   "shield": Shield,
   "skull": Skull,
   "zap": Zap,
@@ -116,7 +139,7 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
               <div className="bg-black/20 border border-white/5 rounded-lg p-4 flex items-center justify-between">
                 <span className="text-2xl font-bold">{rank ? `${rank}.` : 'N/A'}</span>
                 <div className="flex items-center gap-3">
-                  <Trophy className="w-5 h-5 text-yellow-500" />
+                  <img src={overallIcon} alt="Overall" className="w-5 h-5 object-contain" />
                   <span className="font-bold uppercase tracking-wider">Overall</span>
                   <span className="text-muted-foreground">({totalPoints} points)</span>
                 </div>
@@ -127,11 +150,16 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Tiers</h4>
               <div className="bg-black/20 border border-white/5 rounded-lg p-4 flex flex-wrap gap-3 justify-center">
                 {player.rankings.map((ranking) => {
+                  const assetIcon = AssetMap[ranking.category.icon];
                   const Icon = IconMap[ranking.category.icon] || Globe;
                   return (
                     <div key={ranking.id} className="flex flex-col items-center gap-1.5">
                       <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center p-2 border border-white/10">
-                        <Icon className="w-5 h-5 text-primary" />
+                        {assetIcon ? (
+                          <img src={assetIcon} alt={ranking.category.name} className="w-5 h-5 object-contain" />
+                        ) : (
+                          <Icon className="w-5 h-5 text-primary" />
+                        )}
                       </div>
                       <span className={cn("text-[10px] px-1.5 py-0.5 rounded font-bold uppercase", getRankStyle(ranking.tierLabel))}>
                         {ranking.tierLabel}
