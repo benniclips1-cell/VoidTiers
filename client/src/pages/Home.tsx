@@ -10,10 +10,18 @@ import { cn } from "@/lib/utils";
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState("overall");
+  const [search, setSearch] = useState("");
   const { data: players, isLoading, error } = usePlayers();
 
+  const filteredPlayers = useMemo(() => {
+    if (!players) return [];
+    return players.filter(p => 
+      p.username.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [players, search]);
+
   const tieredPlayers = useMemo(() => {
-    if (!players || activeCategory === "overall") return null;
+    if (!filteredPlayers || activeCategory === "overall") return null;
 
     const tiers = {
       "Tier 1": [] as any[],
@@ -23,7 +31,7 @@ export default function Home() {
       "Tier 5": [] as any[],
     };
 
-    players.forEach(player => {
+    filteredPlayers.forEach(player => {
       const ranking = player.rankings.find(r => r.category.slug === activeCategory);
       if (ranking) {
         if (ranking.tierLabel.includes("1")) tiers["Tier 1"].push(player);
@@ -35,7 +43,7 @@ export default function Home() {
     });
 
     return tiers;
-  }, [players, activeCategory]);
+  }, [filteredPlayers, activeCategory]);
 
   const TierColumn = ({ title, players, index }: { title: string, players: any[], index: number }) => (
     <div className="flex-1 min-w-[200px] flex flex-col gap-1">
@@ -68,7 +76,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
+      <Navigation search={search} onSearchChange={setSearch} />
       <CategoryBar activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
       
       <main className="flex-1 container mx-auto px-4 py-8">
@@ -81,7 +89,7 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-4xl md:text-5xl font-display font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent mb-2"
               >
-                Global Rankings
+                MelonTiers Rankings
               </motion.h1>
               <p className="text-muted-foreground text-lg max-w-2xl">
                 The most comprehensive competitive Minecraft PVP tier list. Track your progress, compare stats, and climb the ladder.
@@ -108,9 +116,14 @@ export default function Home() {
                 <div className="col-span-5 text-right">Top Categories</div>
               </div>
               <div className="space-y-3">
-                {players?.map((player, index) => (
+                {filteredPlayers.map((player, index) => (
                   <PlayerCard key={player.id} player={player} rank={index + 1} />
                 ))}
+                {filteredPlayers.length === 0 && (
+                  <div className="text-center py-20 text-muted-foreground">
+                    No players found matching "{search}"
+                  </div>
+                )}
               </div>
             </>
           )}
@@ -128,7 +141,7 @@ export default function Home() {
       <footer className="border-t border-white/5 bg-background/50 backdrop-blur-sm py-8 mt-12">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; 2024 MCTiers. Not affiliated with Mojang Studios.
+            &copy; 2024 MelonTiers. Not affiliated with Mojang Studios.
           </p>
         </div>
       </footer>

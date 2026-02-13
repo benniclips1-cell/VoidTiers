@@ -5,10 +5,9 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export function Navigation() {
+export function Navigation({ search, onSearchChange }: { search: string, onSearchChange: (val: string) => void }) {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [search, setSearch] = useState("");
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -22,11 +21,11 @@ export function Navigation() {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
-              <Trophy className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-lg overflow-hidden group-hover:scale-105 transition-transform duration-300">
+              <img src="/assets/logo.png" alt="MelonTiers Logo" className="w-full h-full object-cover" />
             </div>
-            <span className="font-display font-bold text-xl tracking-tight text-white">
-              MCTIERS
+            <span className="font-display font-bold text-xl tracking-tight text-white uppercase italic">
+              MELON<span className="text-primary">TIERS</span>
             </span>
           </Link>
 
@@ -53,7 +52,7 @@ export function Navigation() {
                 placeholder="Search player..."
                 className="pl-9 bg-secondary/50 border-white/10 focus:border-primary/50 focus:ring-primary/20 h-9 transition-all"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => onSearchChange(e.target.value)}
               />
             </div>
             <div className="flex items-center gap-2 border-l border-white/10 pl-4">
@@ -103,6 +102,8 @@ export function Navigation() {
                 <Input
                   placeholder="Search player..."
                   className="pl-9 bg-secondary/50 border-white/10"
+                  value={search}
+                  onChange={(e) => onSearchChange(e.target.value)}
                 />
               </div>
             </div>
