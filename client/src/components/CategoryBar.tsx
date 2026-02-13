@@ -38,7 +38,7 @@ export function CategoryBar({
       <div className="container mx-auto px-4">
         <div className="flex items-center gap-1 h-14 min-w-max">
           {categories.map((category) => {
-            const Icon = IconMap[category.icon] || Globe;
+            const isImageUrl = category.icon.startsWith('http') || category.icon.startsWith('/');
             const isActive = activeCategory === category.slug;
             
             return (
@@ -52,7 +52,14 @@ export function CategoryBar({
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 )}
               >
-                <Icon className={cn("w-4 h-4", isActive && "fill-primary/20")} />
+                {isImageUrl ? (
+                  <img src={category.icon} alt={category.name} className="w-4 h-4 object-contain" />
+                ) : (
+                  (() => {
+                    const Icon = IconMap[category.icon] || Globe;
+                    return <Icon className={cn("w-4 h-4", isActive && "fill-primary/20")} />;
+                  })()
+                )}
                 {category.name}
               </button>
             );
