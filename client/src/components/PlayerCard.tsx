@@ -10,12 +10,25 @@ import {
   DialogTitle,
   DialogClose
 } from "@/components/ui/dialog";
-import { Trophy, Globe, X, ExternalLink } from "lucide-react";
+import { Trophy, Globe, X, ExternalLink, Sword, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
 
 const RANK_POINTS = {
   'HT1': 60, 'LT1': 45, 'HT2': 30, 'LT2': 20, 'HT3': 10,
   'LT3': 6, 'HT4': 4, 'LT4': 3, 'HT5': 2, 'LT5': 1
 } as const;
+
+const IconMap: Record<string, React.ElementType> = {
+  "sword": Sword,
+  "shield": Shield,
+  "skull": Skull,
+  "zap": Zap,
+  "crosshair": Crosshair,
+  "crown": Crown,
+  "heart": Heart,
+  "globe": Globe,
+  "box": Box,
+  "flame": Flame,
+};
 
 function getTitle(totalPoints: number) {
   if (totalPoints >= 300) return { name: 'Combat Grandmaster', color: 'text-cyan-400', bg: 'bg-cyan-400/10 border-cyan-400/20' };
@@ -36,13 +49,13 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleOpen = (e: CustomEvent) => {
+    const handleOpen = (e: any) => {
       if (e.detail.id === player.id) {
         setIsOpen(true);
       }
     };
-    window.addEventListener('open-player-dialog' as any, handleOpen as any);
-    return () => window.removeEventListener('open-player-dialog' as any, handleOpen as any);
+    window.addEventListener('open-player-dialog', handleOpen as any);
+    return () => window.removeEventListener('open-player-dialog', handleOpen as any);
   }, [player.id]);
 
   const totalPoints = player.rankings.reduce((sum, r) => {
@@ -102,7 +115,7 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
               </div>
               
               <div className="opacity-0 group-hover/name:opacity-100 transition-opacity duration-300">
-                <div className="px-2 py-1 rounded bg-secondary/50 border border-white/5 text-[10px] font-bold text-primary uppercase whitespace-nowrap">
+                <div className="px-1.5 py-0.5 rounded bg-secondary/50 border border-white/5 text-[10px] font-bold text-primary uppercase whitespace-nowrap">
                   {player.region}
                 </div>
               </div>
@@ -110,20 +123,23 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
           </div>
 
           <div className="md:col-span-6 flex flex-wrap gap-2 justify-end">
-            {player.rankings.slice(0, 5).map((ranking) => (
-              <div 
-                key={ranking.id} 
-                className="flex items-center gap-1.5 bg-background/50 pl-1.5 pr-2 py-1 rounded border border-white/5 hover:border-white/10 transition-colors"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-primary/50"></div>
-                <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">
-                  {ranking.category.slug.substring(0, 3)}
-                </span>
-                <span className={cn("rank-badge", getRankStyle(ranking.tierLabel))}>
-                  {ranking.tierLabel}
-                </span>
-              </div>
-            ))}
+            {player.rankings.slice(0, 5).map((ranking) => {
+              const Icon = IconMap[ranking.category.icon] || Globe;
+              return (
+                <div 
+                  key={ranking.id} 
+                  className="flex items-center gap-1.5 bg-background/50 pl-1.5 pr-2 py-1 rounded border border-white/5 hover:border-white/10 transition-colors"
+                >
+                  <Icon className="w-3 h-3 text-primary/70" />
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">
+                    {ranking.category.slug.substring(0, 3)}
+                  </span>
+                  <span className={cn("rank-badge", getRankStyle(ranking.tierLabel))}>
+                    {ranking.tierLabel}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </motion.div>
@@ -152,7 +168,7 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
               {titleInfo.name}
             </div>
 
-            <p className="text-muted-foreground flex items-center gap-2 mb-8">
+            <p className="text-muted-foreground flex items-center gap-2 mb-8 text-sm">
               {player.region === 'NA' ? 'North America' : 'Europe'}
             </p>
 
@@ -185,19 +201,22 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
               <div>
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Tiers</h4>
                 <div className="bg-black/20 border border-white/5 rounded-lg p-4 flex flex-wrap gap-3 justify-center">
-                  {player.rankings.map((ranking) => (
-                    <div key={ranking.id} className="flex flex-col items-center gap-1.5">
-                      <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center p-1.5 border border-white/10">
-                        <div className="w-full h-full rounded-full bg-primary/20 border border-primary/40" />
+                  {player.rankings.map((ranking) => {
+                    const Icon = IconMap[ranking.category.icon] || Globe;
+                    return (
+                      <div key={ranking.id} className="flex flex-col items-center gap-1.5">
+                        <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center p-2 border border-white/10">
+                          <Icon className="w-5 h-5 text-primary" />
+                        </div>
+                        <span className={cn("text-[10px] px-1.5 py-0.5 rounded font-bold uppercase", getRankStyle(ranking.tierLabel))}>
+                          {ranking.tierLabel}
+                        </span>
                       </div>
-                      <span className={cn("text-[10px] px-1.5 py-0.5 rounded font-bold uppercase", getRankStyle(ranking.tierLabel))}>
-                        {ranking.tierLabel}
-                      </span>
-                    </div>
-                  ))}
+                    );
+                  })}
                   {Array.from({ length: Math.max(0, 8 - player.rankings.length) }).map((_, i) => (
                     <div key={i} className="flex flex-col items-center gap-1.5 opacity-20">
-                      <div className="w-8 h-8 rounded-full bg-white/5 border border-dashed border-white/20" />
+                      <div className="w-10 h-10 rounded-full bg-white/5 border border-dashed border-white/20" />
                       <span className="text-[10px] bg-white/5 px-1.5 py-0.5 rounded font-bold">-</span>
                     </div>
                   ))}
