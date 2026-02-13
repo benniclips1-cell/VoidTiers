@@ -20,9 +20,14 @@ const IconMap: Record<string, React.ElementType> = {
   "flame": Flame,
 };
 
-export function CategoryBar() {
+export function CategoryBar({ 
+  activeCategory, 
+  onCategoryChange 
+}: { 
+  activeCategory: string, 
+  onCategoryChange: (slug: string) => void 
+}) {
   const { data: categories } = useCategories();
-  const [activeCategory, setActiveCategory] = useState("overall");
 
   if (!categories) return (
     <div className="h-14 bg-secondary/20 animate-pulse border-b border-white/5" />
@@ -39,7 +44,7 @@ export function CategoryBar() {
             return (
               <button
                 key={category.id}
-                onClick={() => setActiveCategory(category.slug)}
+                onClick={() => onCategoryChange(category.slug)}
                 className={cn(
                   "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200",
                   isActive 

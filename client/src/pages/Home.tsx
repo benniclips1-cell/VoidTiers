@@ -2,52 +2,96 @@ import { Navigation } from "@/components/Navigation";
 import { CategoryBar } from "@/components/CategoryBar";
 import { PlayerCard } from "@/components/PlayerCard";
 import { usePlayers } from "@/hooks/use-players";
-import { Loader2, AlertCircle } from "lucide-react";
+import { Loader2, AlertCircle, Trophy, ChevronUp } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState, useMemo } from "react";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
+  const [activeCategory, setActiveCategory] = useState("overall");
   const { data: players, isLoading, error } = usePlayers();
+
+  const tieredPlayers = useMemo(() => {
+    if (!players || activeCategory === "overall") return null;
+
+    const tiers = {
+      "Tier 1": [] as any[],
+      "Tier 2": [] as any[],
+      "Tier 3": [] as any[],
+      "Tier 4": [] as any[],
+      "Tier 5": [] as any[],
+    };
+
+    players.forEach(player => {
+      const ranking = player.rankings.find(r => r.category.slug === activeCategory);
+      if (ranking) {
+        if (ranking.tierLabel.includes("1")) tiers["Tier 1"].push(player);
+        else if (ranking.tierLabel.includes("2")) tiers["Tier 2"].push(player);
+        else if (ranking.tierLabel.includes("3")) tiers["Tier 3"].push(player);
+        else if (ranking.tierLabel.includes("4")) tiers["Tier 4"].push(player);
+        else tiers["Tier 5"].push(player);
+      }
+    });
+
+    return tiers;
+  }, [players, activeCategory]);
+
+  const TierColumn = ({ title, players, index }: { title: string, players: any[], index: number }) => (
+    <div className="flex-1 min-w-[200px] flex flex-col gap-1">
+      <div className={cn(
+        "flex items-center justify-center gap-2 p-3 rounded-t-lg font-bold text-lg",
+        index === 0 && "bg-yellow-500/20 text-yellow-500 border-b-2 border-yellow-500",
+        index === 1 && "bg-slate-400/20 text-slate-400 border-b-2 border-slate-400",
+        index === 2 && "bg-orange-700/20 text-orange-700 border-b-2 border-orange-700",
+        index >= 3 && "bg-blue-900/20 text-blue-400 border-b-2 border-blue-400",
+      )}>
+        <Trophy className="w-5 h-5" />
+        {title}
+      </div>
+      <div className="flex flex-col gap-0.5">
+        {players.map((p) => (
+          <div key={p.id} className="flex items-center justify-between p-2 bg-card/40 hover:bg-card/60 transition-colors group">
+            <div className="flex items-center gap-3">
+              <Avatar className="h-6 w-6 rounded-sm">
+                <AvatarImage src={p.skinUrl} />
+                <AvatarFallback>{p.username[0]}</AvatarFallback>
+              </Avatar>
+              <span className="text-sm font-medium text-muted-foreground group-hover:text-white">{p.username}</span>
+            </div>
+            <ChevronUp className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <CategoryBar />
+      <CategoryBar activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
       
       <main className="flex-1 container mx-auto px-4 py-8">
         {/* Header Section */}
-        <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <motion.h1 
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl font-display font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent mb-2"
-            >
-              Global Rankings
-            </motion.h1>
-            <p className="text-muted-foreground text-lg max-w-2xl">
-              The most comprehensive competitive Minecraft PVP tier list. Track your progress, compare stats, and climb the ladder.
-            </p>
-          </div>
-
-          <div className="flex gap-4">
-            <div className="flex flex-col items-end">
-              <span className="text-sm text-muted-foreground">Season 4 Ends In</span>
-              <span className="font-mono text-primary font-bold text-xl">12d 04h 22m</span>
+        {activeCategory === "overall" && (
+          <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <motion.h1 
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-4xl md:text-5xl font-display font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent mb-2"
+              >
+                Global Rankings
+              </motion.h1>
+              <p className="text-muted-foreground text-lg max-w-2xl">
+                The most comprehensive competitive Minecraft PVP tier list. Track your progress, compare stats, and climb the ladder.
+              </p>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Content Section */}
         <div className="space-y-4">
-          {/* Table Header - Hide on Mobile */}
-          <div className="hidden md:grid grid-cols-12 gap-4 px-4 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/60">
-            <div className="col-span-1 text-center">#</div>
-            <div className="col-span-4">Player / Rank</div>
-            <div className="col-span-2">Region</div>
-            <div className="col-span-5 text-right">Top Categories</div>
-          </div>
-
-          {/* Loading State */}
           {isLoading && (
             <div className="flex flex-col items-center justify-center py-20 gap-4">
               <Loader2 className="w-10 h-10 text-primary animate-spin" />
@@ -55,40 +99,37 @@ export default function Home() {
             </div>
           )}
 
-          {/* Error State */}
-          {error && (
-            <div className="flex flex-col items-center justify-center py-20 gap-4 text-destructive">
-              <AlertCircle className="w-10 h-10" />
-              <p>Failed to load leaderboard. Please try again later.</p>
-            </div>
+          {!isLoading && activeCategory === "overall" && (
+            <>
+              <div className="hidden md:grid grid-cols-12 gap-4 px-4 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground/60">
+                <div className="col-span-1 text-center">#</div>
+                <div className="col-span-4">Player / Rank</div>
+                <div className="col-span-2">Region</div>
+                <div className="col-span-5 text-right">Top Categories</div>
+              </div>
+              <div className="space-y-3">
+                {players?.map((player, index) => (
+                  <PlayerCard key={player.id} player={player} rank={index + 1} />
+                ))}
+              </div>
+            </>
           )}
 
-          {/* Player List */}
-          {players && players.length > 0 ? (
-            <div className="space-y-3">
-              {players.map((player, index) => (
-                <PlayerCard key={player.id} player={player} rank={index + 1} />
+          {!isLoading && activeCategory !== "overall" && tieredPlayers && (
+            <div className="flex flex-col lg:flex-row gap-4 overflow-x-auto pb-8">
+              {Object.entries(tieredPlayers).map(([title, players], idx) => (
+                <TierColumn key={title} title={title} players={players} index={idx} />
               ))}
-            </div>
-          ) : !isLoading && (
-            <div className="text-center py-20 bg-card/20 rounded-xl border border-dashed border-white/5">
-              <p className="text-muted-foreground">No players found matching criteria.</p>
             </div>
           )}
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-white/5 bg-background/50 backdrop-blur-sm py-8 mt-12">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
             &copy; 2024 MCTiers. Not affiliated with Mojang Studios.
           </p>
-          <div className="flex gap-6">
-            <a href="#" className="text-sm text-muted-foreground hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-white transition-colors">Terms</a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-white transition-colors">Contact</a>
-          </div>
         </div>
       </footer>
     </div>
