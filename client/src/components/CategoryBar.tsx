@@ -1,0 +1,59 @@
+import { useCategories } from "@/hooks/use-categories";
+import { 
+  Sword, Shield, Skull, Zap, Crosshair, 
+  Crown, Heart, Globe, Box, Flame 
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+
+// Map icon strings from DB to Lucide components
+const IconMap: Record<string, React.ElementType> = {
+  "sword": Sword,
+  "shield": Shield,
+  "skull": Skull,
+  "zap": Zap,
+  "crosshair": Crosshair,
+  "crown": Crown,
+  "heart": Heart,
+  "globe": Globe,
+  "box": Box,
+  "flame": Flame,
+};
+
+export function CategoryBar() {
+  const { data: categories } = useCategories();
+  const [activeCategory, setActiveCategory] = useState("overall");
+
+  if (!categories) return (
+    <div className="h-14 bg-secondary/20 animate-pulse border-b border-white/5" />
+  );
+
+  return (
+    <div className="border-b border-white/5 bg-background/50 backdrop-blur-sm overflow-x-auto">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center gap-1 h-14 min-w-max">
+          {categories.map((category) => {
+            const Icon = IconMap[category.icon] || Globe;
+            const isActive = activeCategory === category.slug;
+            
+            return (
+              <button
+                key={category.id}
+                onClick={() => setActiveCategory(category.slug)}
+                className={cn(
+                  "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200",
+                  isActive 
+                    ? "bg-primary/10 text-primary ring-1 ring-primary/20" 
+                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                )}
+              >
+                <Icon className={cn("w-4 h-4", isActive && "fill-primary/20")} />
+                {category.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
