@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/Navigation";
 import { CategoryBar } from "@/components/CategoryBar";
 import { PlayerCard } from "@/components/PlayerCard";
+import { PlayerProfileDialog } from "@/components/PlayerProfileDialog";
 import { usePlayers } from "@/hooks/use-players";
 import { Loader2, AlertCircle, Trophy, ChevronUp } from "lucide-react";
 import { motion } from "framer-motion";
@@ -11,6 +12,7 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState("overall");
   const [search, setSearch] = useState("");
+  const [selectedPlayer, setSelectedPlayer] = useState<any>(null);
   const { data: players, isLoading, error } = usePlayers();
 
   const filteredPlayers = useMemo(() => {
@@ -62,11 +64,7 @@ export default function Home() {
           <div 
             key={p.id} 
             className="flex items-center justify-between p-2 bg-card/40 hover:bg-card/60 transition-colors group cursor-pointer overflow-hidden"
-            onClick={() => {
-              // We can't easily trigger the dialog from here without refactoring
-              // but we can at least make it clickable and show a toast or navigate
-              window.dispatchEvent(new CustomEvent('open-player-dialog', { detail: p }));
-            }}
+            onClick={() => setSelectedPlayer(p)}
           >
             <div className="flex items-center gap-3 transition-transform duration-300 group-hover:translate-x-2">
               <Avatar className="h-6 w-6 rounded-sm">
@@ -161,6 +159,15 @@ export default function Home() {
           </p>
         </div>
       </footer>
+
+      {selectedPlayer && (
+        <PlayerProfileDialog 
+          player={selectedPlayer} 
+          isOpen={!!selectedPlayer} 
+          onOpenChange={(open) => !open && setSelectedPlayer(null)}
+          rank={filteredPlayers.findIndex(p => p.id === selectedPlayer.id) + 1}
+        />
+      )}
     </div>
   );
 }

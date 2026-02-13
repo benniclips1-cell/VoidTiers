@@ -3,14 +3,8 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle,
-  DialogClose
-} from "@/components/ui/dialog";
-import { Trophy, Globe, X, ExternalLink, Sword, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
+import { Trophy, Globe, Sword, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
+import { PlayerProfileDialog } from "./PlayerProfileDialog";
 
 const RANK_POINTS = {
   'HT1': 60, 'LT1': 45, 'HT2': 30, 'LT2': 20, 'HT3': 10,
@@ -144,88 +138,12 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
         </div>
       </motion.div>
 
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-w-md bg-[#111827] border-white/10 p-0 overflow-hidden text-white shadow-2xl">
-          <div className="relative p-8 flex flex-col items-center">
-            <button 
-              onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/5 text-muted-foreground hover:text-white transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="relative mb-6">
-              <div className="absolute -inset-1 bg-gradient-to-br from-primary to-purple-600 rounded-full blur-lg opacity-50"></div>
-              <Avatar className="h-24 w-24 border-4 border-[#111827] relative">
-                <AvatarImage src={player.skinUrl} />
-                <AvatarFallback>{player.username[0]}</AvatarFallback>
-              </Avatar>
-            </div>
-
-            <h2 className="text-3xl font-bold mb-2">{player.username}</h2>
-            
-            <div className={cn("px-4 py-1 rounded-full border text-sm font-bold uppercase tracking-widest mb-4", titleInfo.bg, titleInfo.color)}>
-              {titleInfo.name}
-            </div>
-
-            <p className="text-muted-foreground flex items-center gap-2 mb-8 text-sm">
-              {player.region === 'NA' ? 'North America' : 'Europe'}
-            </p>
-
-            <a 
-              href={`https://namemc.com/profile/${player.username}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-2 bg-[#1f2937] hover:bg-[#374151] rounded-lg text-sm font-medium transition-colors mb-8"
-            >
-              <div className="bg-black p-1 rounded">
-                <span className="text-[10px] font-bold">n</span>
-              </div>
-              NameMC
-              <ExternalLink className="w-3 h-3 ml-1 opacity-50" />
-            </a>
-
-            <div className="w-full space-y-6">
-              <div>
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Position</h4>
-                <div className="bg-black/20 border border-white/5 rounded-lg p-4 flex items-center justify-between">
-                  <span className="text-2xl font-bold">{rank}.</span>
-                  <div className="flex items-center gap-3">
-                    <Trophy className="w-5 h-5 text-yellow-500" />
-                    <span className="font-bold uppercase tracking-wider">Overall</span>
-                    <span className="text-muted-foreground">({totalPoints} points)</span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Tiers</h4>
-                <div className="bg-black/20 border border-white/5 rounded-lg p-4 flex flex-wrap gap-3 justify-center">
-                  {player.rankings.map((ranking) => {
-                    const Icon = IconMap[ranking.category.icon] || Globe;
-                    return (
-                      <div key={ranking.id} className="flex flex-col items-center gap-1.5">
-                        <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center p-2 border border-white/10">
-                          <Icon className="w-5 h-5 text-primary" />
-                        </div>
-                        <span className={cn("text-[10px] px-1.5 py-0.5 rounded font-bold uppercase", getRankStyle(ranking.tierLabel))}>
-                          {ranking.tierLabel}
-                        </span>
-                      </div>
-                    );
-                  })}
-                  {Array.from({ length: Math.max(0, 8 - player.rankings.length) }).map((_, i) => (
-                    <div key={i} className="flex flex-col items-center gap-1.5 opacity-20">
-                      <div className="w-10 h-10 rounded-full bg-white/5 border border-dashed border-white/20" />
-                      <span className="text-[10px] bg-white/5 px-1.5 py-0.5 rounded font-bold">-</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <PlayerProfileDialog 
+        player={player} 
+        isOpen={isOpen} 
+        onOpenChange={setIsOpen} 
+        rank={rank}
+      />
     </>
   );
 }
