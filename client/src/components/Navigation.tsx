@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Search, Trophy, Menu, Github, MessageSquare } from "lucide-react";
+import { SiDiscord } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -56,6 +57,11 @@ export function Navigation({ search, onSearchChange }: { search: string, onSearc
               />
             </div>
             <div className="flex items-center gap-2 border-l border-white/10 pl-4">
+              <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-white">
+                <a href="https://discord.gg/H7wZaUAP3T" target="_blank" rel="noopener noreferrer">
+                  <SiDiscord className="w-4 h-4" />
+                </a>
+              </Button>
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white">
                 <MessageSquare className="w-4 h-4" />
               </Button>
@@ -105,6 +111,13 @@ export function Navigation({ search, onSearchChange }: { search: string, onSearc
                   value={search}
                   onChange={(e) => onSearchChange(e.target.value)}
                 />
+              </div>
+              <div className="flex items-center gap-4 pt-2">
+                <a href="https://discord.gg/H7wZaUAP3T" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                  <SiDiscord className="w-5 h-5" />
+                </a>
+                <MessageSquare className="w-5 h-5 text-muted-foreground" />
+                <Github className="w-5 h-5 text-muted-foreground" />
               </div>
             </div>
           </motion.div>
