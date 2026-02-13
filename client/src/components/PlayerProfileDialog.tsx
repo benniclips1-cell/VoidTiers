@@ -11,16 +11,16 @@ import {
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { Trophy, Globe, X, ExternalLink, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
 
-import axeIcon from "@assets/axe_1771022221593.png";
-import maceIcon from "@assets/mace_1771022221593.png";
-import nethopIcon from "@assets/nethop_1771022221593.png";
-import potIcon from "@assets/pot_1771022221593.png";
-import smpIcon from "@assets/smp_1771022221593.png";
-import swordIcon from "@assets/sword_1771022221594.png";
-import uhcIcon from "@assets/uhc_1771022221594.png";
-import v2v2Icon from "@assets/2v2_1771022221594.png";
-import overallIcon from "@assets/overall_1771022221595.png";
-import vanillaIcon from "@assets/vanilla_1771022221595.png";
+import axeIcon from "@assets/axe_1771022870982.png";
+import maceIcon from "@assets/mace_1771022870981.png";
+import nethopIcon from "@assets/nethop_1771022870982.png";
+import potIcon from "@assets/pot_1771022870982.png";
+import smpIcon from "@assets/smp_1771022870982.png";
+import swordIcon from "@assets/sword_1771022870983.png";
+import uhcIcon from "@assets/uhc_1771022870983.png";
+import v2v2Icon from "@assets/2v2_1771022870983.png";
+import overallIcon from "@assets/overall_1771022870983.png";
+import vanillaIcon from "@assets/vanilla_1771022870983.png";
 
 const RANK_POINTS = {
   'HT1': 60, 'LT1': 45, 'HT2': 30, 'LT2': 20, 'HT3': 10,
