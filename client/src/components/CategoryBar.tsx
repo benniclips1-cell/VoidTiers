@@ -76,11 +76,11 @@ export function CategoryBar({
                 )}
               >
                 {isImageUrl ? (
-                  <img src={assetIcon || category.icon} alt={category.name} className="w-5 h-5 object-contain" />
+                  <img src={assetIcon || category.icon} alt={category.name} className="w-6 h-6 object-contain" />
                 ) : (
                   (() => {
                     const Icon = IconMap[category.icon] || Globe;
-                    return <Icon className={cn("w-4 h-4", isActive && "fill-primary/20")} />;
+                    return <Icon className={cn("w-5 h-5", isActive && "fill-primary/20")} />;
                   })()
                 )}
                 {category.name}

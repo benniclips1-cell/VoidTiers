@@ -149,9 +149,9 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
                   className="flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded transition-colors"
                 >
                   {assetIcon ? (
-                    <img src={assetIcon} alt={ranking.category.name} className="w-3 h-3 object-contain" />
+                    <img src={assetIcon} alt={ranking.category.name} className="w-4 h-4 object-contain" />
                   ) : (
-                    <Icon className="w-3 h-3 text-primary/70" />
+                    <Icon className="w-4 h-4 text-primary/70" />
                   )}
                   <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">
                     {ranking.category.slug.substring(0, 3)}
