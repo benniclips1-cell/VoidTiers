@@ -2,7 +2,7 @@ import { Player, Ranking } from "@/hooks/use-players";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { 
   Dialog, 
   DialogContent, 
@@ -34,6 +34,16 @@ interface PlayerCardProps {
 
 export function PlayerCard({ player, rank }: PlayerCardProps) {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpen = (e: CustomEvent) => {
+      if (e.detail.id === player.id) {
+        setIsOpen(true);
+      }
+    };
+    window.addEventListener('open-player-dialog' as any, handleOpen as any);
+    return () => window.removeEventListener('open-player-dialog' as any, handleOpen as any);
+  }, [player.id]);
 
   const totalPoints = player.rankings.reduce((sum, r) => {
     const label = r.tierLabel as keyof typeof RANK_POINTS;

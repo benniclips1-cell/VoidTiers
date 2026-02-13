@@ -59,15 +59,31 @@ export default function Home() {
       </div>
       <div className="flex flex-col gap-0.5">
         {players.map((p) => (
-          <div key={p.id} className="flex items-center justify-between p-2 bg-card/40 hover:bg-card/60 transition-colors group">
-            <div className="flex items-center gap-3">
+          <div 
+            key={p.id} 
+            className="flex items-center justify-between p-2 bg-card/40 hover:bg-card/60 transition-colors group cursor-pointer overflow-hidden"
+            onClick={() => {
+              // We can't easily trigger the dialog from here without refactoring
+              // but we can at least make it clickable and show a toast or navigate
+              window.dispatchEvent(new CustomEvent('open-player-dialog', { detail: p }));
+            }}
+          >
+            <div className="flex items-center gap-3 transition-transform duration-300 group-hover:translate-x-2">
               <Avatar className="h-6 w-6 rounded-sm">
                 <AvatarImage src={p.skinUrl} />
                 <AvatarFallback>{p.username[0]}</AvatarFallback>
               </Avatar>
-              <span className="text-sm font-medium text-muted-foreground group-hover:text-white">{p.username}</span>
+              <span className="text-sm font-medium text-muted-foreground group-hover:text-white truncate max-w-[100px]">
+                {p.username}
+              </span>
+              
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="px-1.5 py-0.5 rounded bg-secondary/50 border border-white/5 text-[10px] font-bold text-primary uppercase whitespace-nowrap">
+                  {p.region}
+                </div>
+              </div>
             </div>
-            <ChevronUp className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary" />
+            <ChevronUp className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary shrink-0" />
           </div>
         ))}
       </div>
