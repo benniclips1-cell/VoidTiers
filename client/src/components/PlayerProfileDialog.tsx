@@ -136,7 +136,7 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
           <div className="w-full space-y-6">
             <div>
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Position</h4>
-              <div className="bg-black/20 border border-white/5 rounded-lg p-4 flex items-center justify-between">
+              <div className="rounded-lg p-4 flex items-center justify-between">
                 <span className="text-2xl font-bold">{rank ? `${rank}.` : 'N/A'}</span>
                 <div className="flex items-center gap-3">
                   <img src={overallIcon} alt="Overall" className="w-5 h-5 object-contain" />
@@ -148,7 +148,7 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
 
             <div>
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Tiers</h4>
-              <div className="bg-black/20 border border-white/5 rounded-lg p-4 flex flex-wrap gap-3 justify-center">
+              <div className="rounded-lg p-4 flex flex-wrap gap-3 justify-center">
                 {player.rankings.map((ranking) => {
                   const assetIcon = AssetMap[ranking.category.icon];
                   const Icon = IconMap[ranking.category.icon] || Globe;

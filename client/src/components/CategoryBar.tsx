@@ -71,7 +71,7 @@ export function CategoryBar({
                 className={cn(
                   "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200",
                   isActive 
-                    ? "bg-primary/10 text-primary ring-1 ring-primary/20" 
+                    ? "text-primary" 
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 )}
               >

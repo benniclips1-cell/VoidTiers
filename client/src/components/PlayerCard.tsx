@@ -100,7 +100,7 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: rank * 0.05 }}
         onClick={() => setIsOpen(true)}
-        className="group relative flex items-center gap-4 p-4 rounded-xl bg-card/40 border border-white/5 hover:bg-card/60 hover:border-white/10 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+        className="group relative flex items-center gap-4 p-4 rounded-xl hover:bg-card/60 hover:border-white/10 transition-all duration-300 backdrop-blur-sm cursor-pointer"
       >
         <div className="flex-shrink-0 w-8 text-center font-mono text-lg font-bold text-muted-foreground/50 group-hover:text-primary transition-colors">
           #{rank}
@@ -146,7 +146,7 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
               return (
                 <div 
                   key={ranking.id} 
-                  className="flex items-center gap-1.5 bg-background/50 pl-1.5 pr-2 py-1 rounded border border-white/5 hover:border-white/10 transition-colors"
+                  className="flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded transition-colors"
                 >
                   {assetIcon ? (
                     <img src={assetIcon} alt={ranking.category.name} className="w-3 h-3 object-contain" />
