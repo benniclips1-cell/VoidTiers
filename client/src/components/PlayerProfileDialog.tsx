@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogClose
 } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { Trophy, Globe, X, ExternalLink, Sword, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
 
 const RANK_POINTS = {
@@ -66,7 +67,10 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md bg-[#111827] border-white/10 p-0 overflow-hidden text-white shadow-2xl">
+      <DialogContent className="max-w-md bg-[#111827] border-white/10 p-0 overflow-hidden text-white shadow-2xl" aria-describedby={undefined}>
+        <VisuallyHidden>
+          <DialogTitle>{player.username}'s Profile</DialogTitle>
+        </VisuallyHidden>
         <div className="relative p-8 flex flex-col items-center">
           <button 
             onClick={() => onOpenChange(false)}
