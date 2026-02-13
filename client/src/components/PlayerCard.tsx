@@ -142,13 +142,18 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
               {player.region === 'NA' ? 'North America' : 'Europe'}
             </p>
 
-            <button className="flex items-center gap-2 px-6 py-2 bg-[#1f2937] hover:bg-[#374151] rounded-lg text-sm font-medium transition-colors mb-8">
+            <a 
+              href={`https://namemc.com/profile/${player.username}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-6 py-2 bg-[#1f2937] hover:bg-[#374151] rounded-lg text-sm font-medium transition-colors mb-8"
+            >
               <div className="bg-black p-1 rounded">
                 <span className="text-[10px] font-bold">n</span>
               </div>
               NameMC
               <ExternalLink className="w-3 h-3 ml-1 opacity-50" />
-            </button>
+            </a>
 
             <div className="w-full space-y-6">
               <div>

@@ -78,16 +78,16 @@ export class DatabaseStorage implements IStorage {
 
     // Seed Categories
     const cats = await db.insert(categories).values([
-      { name: "Overall", slug: "overall", icon: "Trophy", type: "overall" },
-      { name: "LTMs", slug: "ltms", icon: "Swords", type: "gamemode" },
-      { name: "Vanilla", slug: "vanilla", icon: "Shield", type: "gamemode" },
-      { name: "UHC", slug: "uhc", icon: "Heart", type: "gamemode" },
-      { name: "Pot", slug: "pot", icon: "FlaskConical", type: "gamemode" },
-      { name: "NethOP", slug: "nethop", icon: "Flame", type: "gamemode" },
-      { name: "SMP", slug: "smp", icon: "Pickaxe", type: "gamemode" },
-      { name: "Sword", slug: "sword", icon: "Sword", type: "weapon" },
-      { name: "Axe", slug: "axe", icon: "Axe", type: "weapon" },
-      { name: "Mace", slug: "mace", icon: "Hammer", type: "weapon" },
+      { name: "Overall", slug: "overall", icon: "https://mctiers.com/assets/icons/overall.png", type: "overall" },
+      { name: "LTMs", slug: "ltms", icon: "https://mctiers.com/assets/icons/ltms.png", type: "gamemode" },
+      { name: "Vanilla", slug: "vanilla", icon: "https://mctiers.com/assets/icons/vanilla.png", type: "gamemode" },
+      { name: "UHC", slug: "uhc", icon: "https://mctiers.com/assets/icons/uhc.png", type: "gamemode" },
+      { name: "Pot", slug: "pot", icon: "https://mctiers.com/assets/icons/pot.png", type: "gamemode" },
+      { name: "NethOP", slug: "nethop", icon: "https://mctiers.com/assets/icons/nethop.png", type: "gamemode" },
+      { name: "SMP", slug: "smp", icon: "https://mctiers.com/assets/icons/smp.png", type: "gamemode" },
+      { name: "Sword", slug: "sword", icon: "https://mctiers.com/assets/icons/sword.png", type: "weapon" },
+      { name: "Axe", slug: "axe", icon: "https://mctiers.com/assets/icons/axe.png", type: "weapon" },
+      { name: "Mace", slug: "mace", icon: "https://mctiers.com/assets/icons/mace.png", type: "weapon" },
     ]).returning();
 
     // Seed Players
