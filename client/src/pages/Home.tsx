@@ -17,9 +17,9 @@ export default function Home() {
 
   const filteredPlayers = useMemo(() => {
     if (!players) return [];
-    return players.filter(p => 
-      p.username.toLowerCase().includes(search.toLowerCase())
-    );
+    return [...players]
+      .filter(p => p.username.toLowerCase().includes(search.toLowerCase()))
+      .sort((a, b) => b.points - a.points);
   }, [players, search]);
 
   const tieredPlayers = useMemo(() => {
