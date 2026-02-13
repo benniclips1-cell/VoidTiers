@@ -2,14 +2,16 @@ import { Navigation } from "@/components/Navigation";
 import { useCategories } from "@/hooks/use-categories";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 
 // This is a mockup page to demonstrate multi-page routing
 export default function Rankings() {
   const { data: categories } = useCategories();
+  const [search, setSearch] = useState("");
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
+      <Navigation search={search} onSearchChange={setSearch} />
       
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="mb-12 text-center">
