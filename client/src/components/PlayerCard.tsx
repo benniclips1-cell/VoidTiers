@@ -75,23 +75,27 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
         </div>
 
         <div className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div className="md:col-span-4">
-            <h3 className="font-display font-bold text-lg text-foreground truncate group-hover:text-white transition-colors">
-              {player.username}
-            </h3>
-            <div className="flex items-center gap-2">
-              <span className={cn("text-xs font-bold uppercase tracking-wider", titleInfo.color)}>
-                {titleInfo.name}
-              </span>
-              <span className="text-[10px] text-muted-foreground bg-white/5 px-1.5 py-0.5 rounded">
-                {totalPoints.toLocaleString()} PTS
-              </span>
-            </div>
-          </div>
-
-          <div className="md:col-span-2 flex items-center">
-            <div className="px-2 py-1 rounded bg-secondary/50 border border-white/5 text-xs font-medium text-muted-foreground uppercase">
-              {player.region}
+          <div className="md:col-span-6 relative overflow-hidden group/name">
+            <div className="flex items-center gap-4 transition-transform duration-300 group-hover/name:translate-x-4">
+              <div>
+                <h3 className="font-display font-bold text-lg text-foreground truncate group-hover:text-white transition-colors">
+                  {player.username}
+                </h3>
+                <div className="flex items-center gap-2">
+                  <span className={cn("text-xs font-bold uppercase tracking-wider", titleInfo.color)}>
+                    {titleInfo.name}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground bg-white/5 px-1.5 py-0.5 rounded">
+                    {totalPoints.toLocaleString()} PTS
+                  </span>
+                </div>
+              </div>
+              
+              <div className="opacity-0 group-hover/name:opacity-100 transition-opacity duration-300">
+                <div className="px-2 py-1 rounded bg-secondary/50 border border-white/5 text-[10px] font-bold text-primary uppercase whitespace-nowrap">
+                  {player.region}
+                </div>
+              </div>
             </div>
           </div>
 
