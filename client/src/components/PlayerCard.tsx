@@ -139,24 +139,24 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
             </div>
           </div>
 
-          <div className="md:col-span-6 flex flex-wrap gap-2 justify-end">
+          <div className="md:col-span-6 flex flex-wrap gap-3 justify-end">
             {player.rankings.slice(0, 5).map((ranking) => {
               const assetIcon = AssetMap[ranking.category.icon];
               const Icon = IconMap[ranking.category.icon] || Globe;
               return (
                 <div 
                   key={ranking.id} 
-                  className="flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded transition-colors"
+                  className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg bg-white/5 transition-colors"
                 >
                   {assetIcon ? (
-                    <img src={assetIcon} alt={ranking.category.name} className="w-4 h-4 object-contain" />
+                    <img src={assetIcon} alt={ranking.category.name} className="w-6 h-6 object-contain" />
                   ) : (
-                    <Icon className="w-4 h-4 text-primary/70" />
+                    <Icon className="w-6 h-6 text-primary/70" />
                   )}
-                  <span className="text-[10px] uppercase font-bold text-muted-foreground mr-1">
+                  <span className="text-xs uppercase font-bold text-muted-foreground mr-1">
                     {ranking.category.slug.substring(0, 3)}
                   </span>
-                  <span className={cn("rank-badge", getRankStyle(ranking.tierLabel))}>
+                  <span className={cn("rank-badge scale-125 origin-right", getRankStyle(ranking.tierLabel))}>
                     {ranking.tierLabel}
                   </span>
                 </div>

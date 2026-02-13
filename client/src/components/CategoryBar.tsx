@@ -58,7 +58,7 @@ export function CategoryBar({
   return (
     <div className="border-b border-white/5 bg-background/50 backdrop-blur-sm overflow-x-auto">
       <div className="container mx-auto px-4">
-        <div className="flex items-center gap-1 h-14 min-w-max">
+        <div className="flex items-center gap-2 h-20 min-w-max">
           {categories.map((category) => {
             const assetIcon = AssetMap[category.icon];
             const isImageUrl = !!assetIcon || category.icon.startsWith('http') || category.icon.startsWith('/') || category.icon.endsWith('.png');
@@ -69,18 +69,18 @@ export function CategoryBar({
                 key={category.id}
                 onClick={() => onCategoryChange(category.slug)}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200",
+                  "flex items-center gap-3 px-6 py-3 rounded-full text-lg font-bold transition-all duration-200",
                   isActive 
-                    ? "text-primary" 
+                    ? "text-primary bg-primary/10" 
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 )}
               >
                 {isImageUrl ? (
-                  <img src={assetIcon || category.icon} alt={category.name} className="w-6 h-6 object-contain" />
+                  <img src={assetIcon || category.icon} alt={category.name} className="w-8 h-8 object-contain" />
                 ) : (
                   (() => {
                     const Icon = IconMap[category.icon] || Globe;
-                    return <Icon className={cn("w-5 h-5", isActive && "fill-primary/20")} />;
+                    return <Icon className={cn("w-7 h-7", isActive && "fill-primary/20")} />;
                   })()
                 )}
                 {category.name}

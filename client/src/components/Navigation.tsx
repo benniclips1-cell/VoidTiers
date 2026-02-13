@@ -47,26 +47,26 @@ export function Navigation({ search, onSearchChange }: { search: string, onSearc
 
           {/* Search & Actions */}
           <div className="hidden md:flex items-center gap-4">
-            <div className="relative w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <div className="relative w-72">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 text-muted-foreground" />
               <Input
                 placeholder="Search player..."
-                className="pl-9 bg-secondary/50 border-white/10 focus:border-primary/50 focus:ring-primary/20 h-9 transition-all"
+                className="pl-11 bg-secondary/50 border-white/10 focus:border-primary/50 focus:ring-primary/20 h-11 text-base transition-all"
                 value={search}
                 onChange={(e) => onSearchChange(e.target.value)}
               />
             </div>
             <div className="flex items-center gap-2 border-l border-white/10 pl-4">
-              <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-white">
+              <Button asChild variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground hover:text-white">
                 <a href="https://discord.gg/H7wZaUAP3T" target="_blank" rel="noopener noreferrer">
-                  <SiDiscord className="w-5 h-5" />
+                  <SiDiscord className="w-6 h-6" />
                 </a>
               </Button>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white">
-                <MessageSquare className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground hover:text-white">
+                <MessageSquare className="w-6 h-6" />
               </Button>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white">
-                <Github className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground hover:text-white">
+                <Github className="w-6 h-6" />
               </Button>
             </div>
           </div>
