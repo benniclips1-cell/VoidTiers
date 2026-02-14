@@ -104,11 +104,20 @@ export class DatabaseStorage implements IStorage {
         const g = rank.gamemode?.toLowerCase();
         const gamemode = (g === 'crystal' || g === 'crytsal' || g === 'unknown') ? 'Vanilla' : (rank.gamemode || "Unknown");
         
+        // Define rank points mapping
+        const RANK_POINTS_MAP: Record<string, number> = {
+          'HT1': 60, 'LT1': 45, 'HT2': 30, 'LT2': 20, 'HT3': 10,
+          'LT3': 6, 'HT4': 4, 'LT4': 3, 'HT5': 2, 'LT5': 1
+        };
+
+        const tierLabel = rank.rankName || "Unranked";
+        const calculatedPoints = RANK_POINTS_MAP[tierLabel.toUpperCase()] || 0;
+
         player.rankings.push({
           id: rank.id,
           playerId: player.id,
           categoryId: 0, // Mock ID
-          tierLabel: rank.rankName || "Unranked",
+          tierLabel: tierLabel,
           tierColor: "bg-primary/20 text-primary border-primary/50",
           category: {
             id: 0,
@@ -119,8 +128,20 @@ export class DatabaseStorage implements IStorage {
           }
         });
         
-        // Points should be total points across all modes
-        player.points += (rank.rankPoints || 0);
+        // Points should be total points across all modes based on tiers
+        player.points += calculatedPoints;
+      }
+      
+      // Map points to rank names based on new thresholds
+      for (const player of playersMap.values()) {
+        const p = player.points;
+        if (p >= 400) player.rankName = "Combat Grandmaster";
+        else if (p >= 250) player.rankName = "Combat Master";
+        else if (p >= 100) player.rankName = "Combat Ace";
+        else if (p >= 50) player.rankName = "Combat Specialist";
+        else if (p >= 20) player.rankName = "Combat Cadet";
+        else if (p >= 10) player.rankName = "Combat Novice";
+        else player.rankName = "Rookie";
       }
       
       return Array.from(playersMap.values()).sort((a, b) => b.points - a.points);
