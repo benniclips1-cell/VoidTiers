@@ -182,24 +182,24 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
                     <div 
                       key={slug} 
                       className={cn(
-                        "flex flex-col items-center gap-1.5 cursor-pointer group transition-all duration-200",
+                        "flex flex-col items-center gap-2 cursor-pointer group transition-all duration-200",
                         !ranking && "opacity-20 hover:opacity-40"
                       )}
                       onMouseEnter={() => ranking && setHoveredRanking(ranking)}
                       onMouseLeave={() => setHoveredRanking(null)}
                     >
                       <div className={cn(
-                        "w-10 h-10 rounded-full flex items-center justify-center p-2 border transition-all duration-200",
+                        "w-12 h-12 rounded-full flex items-center justify-center p-2.5 border transition-all duration-200",
                         hoveredRanking?.category.icon === slug 
-                          ? "bg-white/10 border-white/30 scale-110" 
+                          ? "bg-white/10 border-white/30 scale-110 shadow-lg shadow-primary/20" 
                           : "bg-white/5 border-white/10"
                       )}>
-                        <img src={assetIcon} alt={slug} className="w-5 h-5 object-contain" />
+                        <img src={assetIcon} alt={slug} className="w-6 h-6 object-contain" />
                       </div>
                       <span className={cn(
-                        "text-[10px] px-1.5 py-0.5 rounded font-bold uppercase transition-all duration-200 min-w-[32px] text-center", 
+                        "text-[11px] px-2 py-0.5 rounded font-bold uppercase transition-all duration-200 min-w-[36px] text-center", 
                         ranking ? getRankStyle(ranking.tierLabel) : "bg-white/5 text-muted-foreground",
-                        hoveredRanking?.category.icon === slug ? "scale-105" : ""
+                        hoveredRanking?.category.icon === slug ? "scale-110" : ""
                       )}>
                         {ranking ? ranking.tierLabel : "-"}
                       </span>
