@@ -61,27 +61,32 @@ export class DatabaseStorage implements IStorage {
         }
       });
       
-      // Update points to be the highest or sum? Let's use max points for now
-      if (rank.rankPoints > player.points) {
-        player.points = rank.rankPoints;
-      }
+      // Points should be total points across all modes
+      player.points += rank.rankPoints;
     }
     
     return Array.from(playersMap.values()).sort((a, b) => b.points - a.points);
   }
 
   async getCategories(): Promise<{ id: number, name: string, slug: string, icon: string, type: string }[]> {
-    const gamemodes = await db.select({ 
+    // Definitive list of all expected gamemodes to ensure they appear even if no ranks exist yet
+    const baseGamemodes = [
+      "Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace", "LTMs"
+    ];
+
+    const dbGamemodes = await db.select({ 
       gamemode: playerRanks.gamemode 
     }).from(playerRanks).groupBy(playerRanks.gamemode);
     
+    const allGamemodes = Array.from(new Set([...baseGamemodes, ...dbGamemodes.map(g => g.gamemode)]));
+    
     const categories = [
       { id: 1, name: "Overall", slug: "overall", icon: "overall", type: "overall" },
-      ...gamemodes.map((g, idx) => ({
+      ...allGamemodes.map((name, idx) => ({
         id: idx + 2,
-        name: g.gamemode,
-        slug: g.gamemode.toLowerCase().replace(/\s+/g, '-'),
-        icon: g.gamemode.toLowerCase().replace(/\s+/g, '-'),
+        name: name,
+        slug: name.toLowerCase().replace(/\s+/g, '-'),
+        icon: name.toLowerCase().replace(/\s+/g, '-'),
         type: "gamemode"
       }))
     ];
