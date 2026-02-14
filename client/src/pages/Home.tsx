@@ -19,8 +19,13 @@ export default function Home() {
     if (!players) return [];
     return [...players]
       .filter(p => p.username.toLowerCase().includes(search.toLowerCase()))
-      .sort((a, b) => (b.points || 0) - (a.points || 0));
-  }, [players, search]);
+      .sort((a, b) => {
+        if (activeCategory === "overall") {
+          return (b.points || 0) - (a.points || 0);
+        }
+        return 0; // Default or stable sort for categories
+      });
+  }, [players, search, activeCategory]);
 
   const tieredPlayers = useMemo(() => {
     if (!filteredPlayers || activeCategory === "overall") return null;
@@ -42,11 +47,6 @@ export default function Home() {
         else if (ranking.tierLabel.includes("4")) tiers["Tier 4"].push(player);
         else tiers["Tier 5"].push(player);
       }
-    });
-
-    // Sort players within each tier from highest to lowest points
-    Object.keys(tiers).forEach(key => {
-      tiers[key as keyof typeof tiers].sort((a, b) => (b.points || 0) - (a.points || 0));
     });
 
     return tiers;

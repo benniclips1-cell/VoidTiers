@@ -106,12 +106,12 @@ export class DatabaseStorage implements IStorage {
     // Seed Players
     const seededPlayers = await db.insert(players).values([
       {
-        username: "Marlowww",
-        skinUrl: "https://mc-heads.net/avatar/Marlowww", 
+        username: "Swight",
+        skinUrl: "https://mc-heads.net/avatar/Swight",
         region: "NA",
-        rankName: "Combat Grandmaster",
-        rankColor: "text-yellow-400",
-        points: 435
+        rankName: "Combat Master",
+        rankColor: "text-orange-400",
+        points: 275
       },
       {
         username: "ItzRealMe",
@@ -119,23 +119,23 @@ export class DatabaseStorage implements IStorage {
         region: "NA",
         rankName: "Combat Master",
         rankColor: "text-yellow-500",
-        points: 330
-      },
-      {
-        username: "Swight",
-        skinUrl: "https://mc-heads.net/avatar/Swight",
-        region: "NA",
-        rankName: "Combat Master",
-        rankColor: "text-orange-400",
-        points: 290
+        points: 205
       },
       {
         username: "coldified",
         skinUrl: "https://mc-heads.net/avatar/coldified",
         region: "EU",
-        rankName: "Combat Master",
-        rankColor: "text-orange-400",
-        points: 281
+        rankName: "Combat Ace",
+        rankColor: "text-red-400",
+        points: 155
+      },
+      {
+        username: "Marlowww",
+        skinUrl: "https://mc-heads.net/avatar/Marlowww", 
+        region: "NA",
+        rankName: "Combat Veteran",
+        rankColor: "text-yellow-400",
+        points: 60
       },
       {
         username: "janekv",
@@ -143,7 +143,7 @@ export class DatabaseStorage implements IStorage {
         region: "EU",
         rankName: "Combat Ace",
         rankColor: "text-red-400",
-        points: 230
+        points: 50
       },
       {
         username: "BlvckWlf",
@@ -151,7 +151,7 @@ export class DatabaseStorage implements IStorage {
         region: "EU",
         rankName: "Combat Ace",
         rankColor: "text-red-400",
-        points: 226
+        points: 40
       },
     ]).returning();
 
