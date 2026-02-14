@@ -20,9 +20,9 @@ export class DatabaseStorage implements IStorage {
     try {
       console.log("Fetching ranks from Supabase...");
       const { data, error } = await supabase
-        .from('player_ranks')
+        .from('ranks')
         .select('*')
-        .order('rank_points', { ascending: false });
+        .order('points', { ascending: false });
       
       if (error) {
         console.error("Supabase specific error:", error);
@@ -35,7 +35,12 @@ export class DatabaseStorage implements IStorage {
       }
       
       return data.map(item => ({
-        ...item,
+        id: item.id,
+        minecraftName: item.username || item.minecraft_name,
+        rankName: item.rank_name || item.tier,
+        rankPoints: item.points || item.rank_points,
+        gamemode: item.gamemode || item.mode,
+        region: item.region || "NA",
         updatedAt: item.updated_at ? new Date(item.updated_at) : new Date()
       })) as PlayerRank[];
     } catch (error) {
@@ -119,16 +124,17 @@ export class DatabaseStorage implements IStorage {
         "Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace", "LTMs"
       ];
 
-      let dbGamemodes: { gamemode: string }[] = [];
+      let dbGamemodes: { gamemode: string | null }[] = [];
       try {
         dbGamemodes = await db.select({ 
           gamemode: playerRanks.gamemode 
         }).from(playerRanks).groupBy(playerRanks.gamemode);
       } catch (dbError) {
-        console.error("Database error in getCategories:", dbError);
+        console.error("Drizzle error in getCategories (likely table missing):", dbError);
+        // We continue with baseGamemodes if Drizzle fails
       }
       
-      const allGamemodes = Array.from(new Set([...baseGamemodes, ...dbGamemodes.map(g => g.gamemode)]));
+      const allGamemodes = Array.from(new Set([...baseGamemodes, ...dbGamemodes.map(g => g.gamemode).filter((g): g is string => !!g)]));
       
       const categories = [
         { id: 1, name: "Overall", slug: "overall", icon: "overall", type: "overall" },
