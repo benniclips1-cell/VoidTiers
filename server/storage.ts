@@ -18,19 +18,19 @@ export class DatabaseStorage implements IStorage {
   async getPlayerRanks(): Promise<PlayerRank[]> {
     // Use the Supabase API path /rest/v1/player_ranks via supabase client
     try {
-      console.log("Fetching ranks from Supabase...");
+      console.log("Fetching ranks from Supabase (table: player_ranks)...");
       const { data, error } = await supabase
-        .from('ranks')
+        .from('player_ranks')
         .select('*')
-        .order('points', { ascending: false });
+        .order('rank_points', { ascending: false });
       
       if (error) {
         console.error("Supabase specific error:", error);
         throw error;
       }
       
-      console.log(`Supabase returned ${data?.length || 0} rows`);
-      if (data) {
+      console.log(`Supabase returned ${data?.length || 0} rows from player_ranks`);
+      if (data && data.length > 0) {
         console.log("Sample data row:", JSON.stringify(data[0]));
       }
       
@@ -41,10 +41,10 @@ export class DatabaseStorage implements IStorage {
       
       return data.map(item => ({
         id: item.id,
-        minecraftName: item.username || item.minecraft_name || "Unknown",
-        rankName: item.rank_name || item.tier || "Unranked",
-        rankPoints: Number(item.points || item.rank_points || 0),
-        gamemode: item.gamemode || item.mode || "Unknown",
+        minecraftName: item.minecraft_name || "Unknown",
+        rankName: item.rank_name || "Unranked",
+        rankPoints: Number(item.rank_points || 0),
+        gamemode: item.gamemode || "Unknown",
         region: item.region || "NA",
         updatedAt: item.updated_at ? new Date(item.updated_at) : new Date()
       })) as PlayerRank[];
@@ -131,20 +131,30 @@ export class DatabaseStorage implements IStorage {
     try {
       // Definitive list of all expected gamemodes to ensure they appear even if no ranks exist yet
       const baseGamemodes = [
-        "Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace", "LTMs"
+        "Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace", "LTMs", "Crystal"
       ];
 
-      let dbGamemodes: { gamemode: string | null }[] = [];
+      let dbGamemodes: (string | null)[] = [];
       try {
-        dbGamemodes = await db.select({ 
-          gamemode: playerRanks.gamemode 
-        }).from(playerRanks).groupBy(playerRanks.gamemode);
+        // Try to fetch from Supabase first
+        const { data, error } = await supabase
+          .from('player_ranks')
+          .select('gamemode');
+        
+        if (!error && data) {
+          dbGamemodes = data.map(d => d.gamemode);
+        } else {
+          // Fallback to Drizzle if Supabase fails
+          const drizzleGamemodes = await db.select({ 
+            gamemode: playerRanks.gamemode 
+          }).from(playerRanks).groupBy(playerRanks.gamemode);
+          dbGamemodes = drizzleGamemodes.map(g => g.gamemode);
+        }
       } catch (dbError) {
-        console.error("Drizzle error in getCategories (likely table missing):", dbError);
-        // We continue with baseGamemodes if Drizzle fails
+        console.error("Database error in getCategories:", dbError);
       }
       
-      const allGamemodes = Array.from(new Set([...baseGamemodes, ...dbGamemodes.map(g => g.gamemode).filter((g): g is string => !!g)]));
+      const allGamemodes = Array.from(new Set([...baseGamemodes, ...dbGamemodes.filter((g): g is string => !!g)]));
       
       const categories = [
         { id: 1, name: "Overall", slug: "overall", icon: "overall", type: "overall" },
