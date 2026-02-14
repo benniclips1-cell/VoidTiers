@@ -136,13 +136,13 @@ export class DatabaseStorage implements IStorage {
       const playersArray = Array.from(playersMap.values());
       for (const player of playersArray) {
         const p = player.points;
-        if (p >= 400) player.rankName = "Combat Grandmaster";
-        else if (p >= 250) player.rankName = "Combat Master";
-        else if (p >= 100) player.rankName = "Combat Ace";
-        else if (p >= 50) player.rankName = "Combat Specialist";
-        else if (p >= 20) player.rankName = "Combat Cadet";
-        else if (p >= 10) player.rankName = "Combat Novice";
-        else player.rankName = "Rookie";
+        if (p >= 300) player.rankName = "Combat Grandmaster";
+        else if (p >= 200) player.rankName = "Combat Master";
+        else if (p >= 150) player.rankName = "Combat Ace";
+        else if (p >= 100) player.rankName = "Combat Expert";
+        else if (p >= 50) player.rankName = "Combat Veteran";
+        else if (p >= 25) player.rankName = "Combat Skilled";
+        else player.rankName = "Combat Novice";
       }
       
       return playersArray.sort((a, b) => b.points - a.points);
