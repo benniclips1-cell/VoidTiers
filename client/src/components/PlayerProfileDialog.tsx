@@ -170,45 +170,42 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
 
             <div>
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Tiers</h4>
-              <div className="rounded-lg p-4 flex flex-wrap gap-3 justify-center">
-                {player.rankings.map((ranking) => {
-                  const assetIcon = AssetMap[ranking.category.icon];
-                  const Icon = IconMap[ranking.category.icon] || Globe;
+              <div className="rounded-lg p-4 grid grid-cols-4 gap-4 justify-items-center">
+                {[
+                  "vanilla", "uhc", "pot", "nethop", 
+                  "smp", "sword", "axe", "mace"
+                ].map((slug) => {
+                  const ranking = player.rankings.find(r => r.category.icon === slug);
+                  const assetIcon = AssetMap[slug] || overallIcon;
+                  
                   return (
                     <div 
-                      key={ranking.id} 
-                      className="flex flex-col items-center gap-1.5 cursor-pointer group"
-                      onMouseEnter={() => setHoveredRanking(ranking)}
+                      key={slug} 
+                      className={cn(
+                        "flex flex-col items-center gap-1.5 cursor-pointer group transition-all duration-200",
+                        !ranking && "opacity-20 hover:opacity-40"
+                      )}
+                      onMouseEnter={() => ranking && setHoveredRanking(ranking)}
                       onMouseLeave={() => setHoveredRanking(null)}
                     >
                       <div className={cn(
                         "w-10 h-10 rounded-full flex items-center justify-center p-2 border transition-all duration-200",
-                        hoveredRanking?.id === ranking.id 
+                        hoveredRanking?.category.icon === slug 
                           ? "bg-white/10 border-white/30 scale-110" 
                           : "bg-white/5 border-white/10"
                       )}>
-                        {assetIcon ? (
-                          <img src={assetIcon} alt={ranking.category.name} className="w-5 h-5 object-contain" />
-                        ) : (
-                          <Icon className="w-5 h-5 text-primary" />
-                        )}
+                        <img src={assetIcon} alt={slug} className="w-5 h-5 object-contain" />
                       </div>
                       <span className={cn(
-                        "text-[10px] px-1.5 py-0.5 rounded font-bold uppercase transition-all duration-200", 
-                        getRankStyle(ranking.tierLabel),
-                        hoveredRanking?.id === ranking.id ? "scale-105" : ""
+                        "text-[10px] px-1.5 py-0.5 rounded font-bold uppercase transition-all duration-200 min-w-[32px] text-center", 
+                        ranking ? getRankStyle(ranking.tierLabel) : "bg-white/5 text-muted-foreground",
+                        hoveredRanking?.category.icon === slug ? "scale-105" : ""
                       )}>
-                        {ranking.tierLabel}
+                        {ranking ? ranking.tierLabel : "-"}
                       </span>
                     </div>
                   );
                 })}
-                {Array.from({ length: Math.max(0, 8 - player.rankings.length) }).map((_, i) => (
-                  <div key={i} className="flex flex-col items-center gap-1.5 opacity-20">
-                    <div className="w-10 h-10 rounded-full bg-white/5 border border-dashed border-white/20" />
-                    <span className="text-[10px] bg-white/5 px-1.5 py-0.5 rounded font-bold">-</span>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
