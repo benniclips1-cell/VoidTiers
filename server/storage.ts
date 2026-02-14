@@ -1,4 +1,4 @@
-import { db } from "./db";
+import { db, supabase } from "./db";
 import {
   playerRanks,
   type PlayerRank,
@@ -16,12 +16,36 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async getPlayerRanks(): Promise<PlayerRank[]> {
-    return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
+    // Try to use Supabase client first if available, otherwise fallback to Drizzle
+    try {
+      const { data, error } = await supabase
+        .from('player_ranks')
+        .select('*')
+        .order('rank_points', { ascending: false });
+      
+      if (error) throw error;
+      return data as PlayerRank[];
+    } catch (error) {
+      console.error("Supabase error, falling back to Drizzle:", error);
+      return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
+    }
   }
 
   async createPlayerRank(rank: InsertPlayerRank): Promise<PlayerRank> {
-    const [newRank] = await db.insert(playerRanks).values(rank).returning();
-    return newRank;
+    try {
+      const { data, error } = await supabase
+        .from('player_ranks')
+        .insert([rank])
+        .select()
+        .single();
+      
+      if (error) throw error;
+      return data as PlayerRank;
+    } catch (error) {
+      console.error("Supabase error, falling back to Drizzle:", error);
+      const [newRank] = await db.insert(playerRanks).values(rank).returning();
+      return newRank;
+    }
   }
 
   async getPlayers(): Promise<PlayerWithRankings[]> {
