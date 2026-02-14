@@ -30,3 +30,29 @@ export const insertPlayerRankSchema = createInsertSchema(playerRanks).omit({
 
 export type PlayerRank = typeof playerRanks.$inferSelect;
 export type InsertPlayerRank = z.infer<typeof insertPlayerRankSchema>;
+
+// Helpers for the frontend to map the new schema to the old structure
+export type PlayerWithRankings = {
+  id: number;
+  username: string;
+  skinUrl: string;
+  region: string;
+  rankName: string;
+  rankColor: string;
+  points: number;
+  updatedAt: string;
+  rankings: {
+    id: number;
+    playerId: number;
+    categoryId: number;
+    tierLabel: string;
+    tierColor: string;
+    category: {
+      id: number;
+      name: string;
+      slug: string;
+      icon: string;
+      type: string;
+    };
+  }[];
+};
