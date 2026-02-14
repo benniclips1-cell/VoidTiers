@@ -101,6 +101,8 @@ export class DatabaseStorage implements IStorage {
         }
         
         const player = playersMap.get(rank.minecraftName)!;
+        const gamemode = rank.gamemode?.toLowerCase() === 'crystal' ? 'Vanilla' : (rank.gamemode || "Unknown");
+        
         player.rankings.push({
           id: rank.id,
           playerId: player.id,
@@ -109,9 +111,9 @@ export class DatabaseStorage implements IStorage {
           tierColor: "bg-primary/20 text-primary border-primary/50",
           category: {
             id: 0,
-            name: rank.gamemode || "Unknown",
-            slug: (rank.gamemode || "unknown").toLowerCase().replace(/\s+/g, '-'),
-            icon: (rank.gamemode || "unknown").toLowerCase().replace(/\s+/g, '-'),
+            name: gamemode,
+            slug: gamemode.toLowerCase().replace(/\s+/g, '-'),
+            icon: gamemode.toLowerCase().replace(/\s+/g, '-'),
             type: "gamemode"
           }
         });
