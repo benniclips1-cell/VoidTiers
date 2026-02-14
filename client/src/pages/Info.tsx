@@ -7,22 +7,24 @@ export default function Info() {
   const [search, setSearch] = useState("");
 
   const rankTitles = [
-    { points: "0-99", title: "Novice", color: "text-slate-400" },
-    { points: "100-249", title: "Gladiator", color: "text-blue-400" },
-    { points: "250-499", title: "Master", color: "text-purple-400" },
-    { points: "500-999", title: "Grandmaster", color: "text-yellow-500" },
-    { points: "1000+", title: "Combat Grandmaster", color: "text-red-500" },
+    { points: "0-24", title: "Combat Novice", color: "text-slate-400" },
+    { points: "25-49", title: "Combat Skilled", color: "text-yellow-500" },
+    { points: "50-99", title: "Combat Veteran", color: "text-orange-400" },
+    { points: "100-149", title: "Combat Expert", color: "text-blue-400" },
+    { points: "150-199", title: "Combat Ace", color: "text-red-400" },
+    { points: "200-299", title: "Combat Master", color: "text-emerald-400" },
+    { points: "300+", title: "Combat Grandmaster", color: "text-cyan-400" },
   ];
 
   const tierPoints = [
-    { tier: "HT1", points: "50", description: "High Tier 1" },
-    { tier: "LT1", points: "40", description: "Low Tier 1" },
+    { tier: "HT1", points: "60", description: "High Tier 1" },
+    { tier: "LT1", points: "45", description: "Low Tier 1" },
     { tier: "HT2", points: "30", description: "High Tier 2" },
-    { tier: "LT2", points: "25", description: "Low Tier 2" },
-    { tier: "HT3", points: "20", description: "High Tier 3" },
-    { tier: "LT3", points: "15", description: "Low Tier 3" },
-    { tier: "HT4", points: "10", description: "High Tier 4" },
-    { tier: "LT4", points: "5", description: "Low Tier 4" },
+    { tier: "LT2", points: "20", description: "Low Tier 2" },
+    { tier: "HT3", points: "10", description: "High Tier 3" },
+    { tier: "LT3", points: "6", description: "Low Tier 3" },
+    { tier: "HT4", points: "4", description: "High Tier 4" },
+    { tier: "LT4", points: "3", description: "Low Tier 4" },
     { tier: "HT5", points: "2", description: "High Tier 5" },
     { tier: "LT5", points: "1", description: "Low Tier 5" },
   ];
