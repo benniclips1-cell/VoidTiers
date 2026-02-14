@@ -17,13 +17,17 @@ export default function Home() {
 
   const filteredPlayers = useMemo(() => {
     if (!players) return [];
-    const sorted = [...players]
+    const filtered = [...players]
       .filter(p => p.username.toLowerCase().includes(search.toLowerCase()));
 
     if (activeCategory === "overall") {
-      return sorted.sort((a, b) => (b.points || 0) - (a.points || 0));
+      return filtered.sort((a, b) => {
+        const diff = (b.points || 0) - (a.points || 0);
+        if (diff !== 0) return diff;
+        return a.username.localeCompare(b.username); // Stable sort for same points
+      });
     }
-    return sorted;
+    return filtered;
   }, [players, search, activeCategory]);
 
   const tieredPlayers = useMemo(() => {
