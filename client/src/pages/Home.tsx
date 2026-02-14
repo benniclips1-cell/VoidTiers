@@ -44,6 +44,11 @@ export default function Home() {
       }
     });
 
+    // Sort players within each tier from highest to lowest points
+    Object.keys(tiers).forEach(key => {
+      tiers[key as keyof typeof tiers].sort((a, b) => (b.points || 0) - (a.points || 0));
+    });
+
     return tiers;
   }, [filteredPlayers, activeCategory]);
 
