@@ -53,6 +53,26 @@ export default function Home() {
       }
     });
 
+    const getTierWeight = (tierLabel: string) => {
+      const label = tierLabel.toUpperCase();
+      if (label.startsWith("HT")) return 1;
+      if (label.startsWith("LT")) return 2;
+      return 3;
+    };
+
+    Object.keys(tiers).forEach(tierKey => {
+      tiers[tierKey as keyof typeof tiers].sort((a, b) => {
+        const rankingA = a.rankings.find((r: any) => r.category.slug === activeCategory);
+        const rankingB = b.rankings.find((r: any) => r.category.slug === activeCategory);
+        
+        const weightA = getTierWeight(rankingA?.tierLabel || "");
+        const weightB = getTierWeight(rankingB?.tierLabel || "");
+        
+        if (weightA !== weightB) return weightA - weightB;
+        return a.username.localeCompare(b.username);
+      });
+    });
+
     return tiers;
   }, [filteredPlayers, activeCategory]);
 
