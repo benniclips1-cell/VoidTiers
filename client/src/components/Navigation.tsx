@@ -13,7 +13,7 @@ export function Navigation({ search, onSearchChange }: { search: string, onSearc
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/rankings", label: "Rankings" },
-    { href: "/partners", label: "Partners" },
+    { href: "/info", label: "Info" },
   ];
 
   return (
