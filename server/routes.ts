@@ -2,6 +2,7 @@ import type { Express } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
+import { insertPlayerRankSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -10,6 +11,20 @@ export async function registerRoutes(
 
   // Initialize seed data
   await storage.seedData();
+
+  app.get("/api/player-ranks", async (req, res) => {
+    const ranks = await storage.getPlayerRanks();
+    res.json(ranks);
+  });
+
+  app.post("/api/player-ranks", async (req, res) => {
+    const parsed = insertPlayerRankSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: parsed.error });
+    }
+    const rank = await storage.createPlayerRank(parsed.data);
+    res.json(rank);
+  });
 
   app.get(api.players.list.path, async (req, res) => {
     const players = await storage.getPlayers();

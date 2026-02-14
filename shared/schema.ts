@@ -5,6 +5,20 @@ import { z } from "zod";
 
 // === TABLE DEFINITIONS ===
 
+export const playerRanks = pgTable("player_ranks", {
+  id: serial("id").primaryKey(),
+  discordId: varchar("discord_id", { length: 255 }).notNull(),
+  minecraftName: varchar("minecraft_name", { length: 16 }).notNull(),
+  minecraftUuid: varchar("minecraft_uuid", { length: 36 }),
+  gamemode: varchar("gamemode", { length: 50 }).notNull(),
+  rankName: varchar("rank_name", { length: 10 }).notNull(),
+  rankPoints: integer("rank_points").notNull().default(0),
+  region: varchar("region", { length: 10 }),
+  testerId: varchar("tester_id", { length: 255 }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 export const players = pgTable("players", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
@@ -56,6 +70,12 @@ export const rankingsRelations = relations(rankings, ({ one }) => ({
 
 // === BASE SCHEMAS ===
 
+export const insertPlayerRankSchema = createInsertSchema(playerRanks).omit({ 
+  id: true, 
+  createdAt: true, 
+  updatedAt: true 
+});
+
 export const insertPlayerSchema = createInsertSchema(players).omit({ id: true, updatedAt: true });
 export const insertCategorySchema = createInsertSchema(categories).omit({ id: true });
 export const insertRankingSchema = createInsertSchema(rankings).omit({ id: true });
@@ -65,6 +85,8 @@ export const insertRankingSchema = createInsertSchema(rankings).omit({ id: true 
 export type Player = typeof players.$inferSelect;
 export type Category = typeof categories.$inferSelect;
 export type Ranking = typeof rankings.$inferSelect;
+export type PlayerRank = typeof playerRanks.$inferSelect;
+export type InsertPlayerRank = z.infer<typeof insertPlayerRankSchema>;
 
 export type PlayerWithRankings = Player & {
   rankings: (Ranking & { category: Category })[];

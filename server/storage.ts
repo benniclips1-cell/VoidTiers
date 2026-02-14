@@ -3,10 +3,13 @@ import {
   players,
   categories,
   rankings,
+  playerRanks,
   type Player,
   type Category,
   type Ranking,
-  type PlayerWithRankings
+  type PlayerWithRankings,
+  type PlayerRank,
+  type InsertPlayerRank
 } from "@shared/schema";
 import { eq, desc, asc } from "drizzle-orm";
 
@@ -14,10 +17,21 @@ export interface IStorage {
   getPlayers(): Promise<PlayerWithRankings[]>;
   getPlayer(id: number): Promise<PlayerWithRankings | undefined>;
   getCategories(): Promise<Category[]>;
+  getPlayerRanks(): Promise<PlayerRank[]>;
+  createPlayerRank(rank: InsertPlayerRank): Promise<PlayerRank>;
   seedData(): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
+  async getPlayerRanks(): Promise<PlayerRank[]> {
+    return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
+  }
+
+  async createPlayerRank(rank: InsertPlayerRank): Promise<PlayerRank> {
+    const [newRank] = await db.insert(playerRanks).values(rank).returning();
+    return newRank;
+  }
+
   async getPlayers(): Promise<PlayerWithRankings[]> {
     const allPlayers = await db.select().from(players).orderBy(desc(players.points));
     
