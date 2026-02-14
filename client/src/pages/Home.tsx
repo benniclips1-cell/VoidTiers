@@ -44,10 +44,11 @@ export default function Home() {
     filteredPlayers.forEach(player => {
       const ranking = player.rankings.find(r => r.category.slug === activeCategory);
       if (ranking) {
-        if (ranking.tierLabel.includes("1")) tiers["Tier 1"].push(player);
-        else if (ranking.tierLabel.includes("2")) tiers["Tier 2"].push(player);
-        else if (ranking.tierLabel.includes("3")) tiers["Tier 3"].push(player);
-        else if (ranking.tierLabel.includes("4")) tiers["Tier 4"].push(player);
+        const label = ranking.tierLabel.toUpperCase();
+        if (label.includes("1")) tiers["Tier 1"].push(player);
+        else if (label.includes("2")) tiers["Tier 2"].push(player);
+        else if (label.includes("3")) tiers["Tier 3"].push(player);
+        else if (label.includes("4")) tiers["Tier 4"].push(player);
         else tiers["Tier 5"].push(player);
       }
     });
@@ -68,30 +69,43 @@ export default function Home() {
         {title}
       </div>
       <div className="flex flex-col gap-0.5">
-        {players.map((p) => (
-          <div 
-            key={p.id} 
-            className="flex items-center justify-between p-2 bg-card/40 hover:bg-card/60 transition-colors group cursor-pointer overflow-hidden"
-            onClick={() => setSelectedPlayer(p)}
-          >
-            <div className="flex items-center gap-3 transition-transform duration-300 group-hover:translate-x-2">
-              <Avatar className="h-6 w-6 rounded-sm">
-                <AvatarImage src={p.skinUrl} />
-                <AvatarFallback>{p.username[0]}</AvatarFallback>
-              </Avatar>
-              <span className="text-sm font-medium text-muted-foreground group-hover:text-white truncate max-w-[100px]">
-                {p.username}
-              </span>
-              
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="px-1.5 py-0.5 rounded bg-secondary/50 border border-white/5 text-[10px] font-bold text-primary uppercase whitespace-nowrap">
-                  {p.region}
+        {players.map((p) => {
+          const ranking = p.rankings.find(r => r.category.slug === activeCategory);
+          return (
+            <div 
+              key={p.id} 
+              className="flex items-center justify-between p-2 bg-card/40 hover:bg-card/60 transition-colors group cursor-pointer overflow-hidden"
+              onClick={() => setSelectedPlayer(p)}
+            >
+              <div className="flex items-center gap-3 transition-transform duration-300 group-hover:translate-x-2">
+                <Avatar className="h-6 w-6 rounded-sm">
+                  <AvatarImage src={p.skinUrl} />
+                  <AvatarFallback>{p.username[0]}</AvatarFallback>
+                </Avatar>
+                <span className="text-sm font-medium text-muted-foreground group-hover:text-white truncate max-w-[100px]">
+                  {p.username}
+                </span>
+                
+                <div className="flex items-center gap-2">
+                  {ranking && (
+                    <span className={cn(
+                      "px-1.5 py-0.5 rounded text-[10px] font-bold uppercase",
+                      ranking.tierLabel.toLowerCase().includes("ht") ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"
+                    )}>
+                      {ranking.tierLabel}
+                    </span>
+                  )}
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="px-1.5 py-0.5 rounded bg-secondary/50 border border-white/5 text-[10px] font-bold text-primary uppercase whitespace-nowrap">
+                      {p.region}
+                    </div>
+                  </div>
                 </div>
               </div>
+              <ChevronUp className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary shrink-0" />
             </div>
-            <ChevronUp className="w-4 h-4 text-muted-foreground/30 group-hover:text-primary shrink-0" />
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
