@@ -14,7 +14,11 @@ if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error("SUPABASE_URL and SUPABASE_ANON_KEY must be set for the client.");
 }
 
-export const supabase = createClient(supabaseUrl, supabaseServiceKey || supabaseAnonKey);
+export const supabase = createClient(supabaseUrl, supabaseServiceKey || supabaseAnonKey, {
+  auth: {
+    persistSession: false
+  }
+});
 
 // Use Supabase connection string if available, otherwise fallback to DATABASE_URL
 const connectionString = process.env.SUPABASE_DB_URL || process.env.DATABASE_URL;

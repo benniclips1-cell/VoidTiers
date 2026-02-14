@@ -18,13 +18,26 @@ export class DatabaseStorage implements IStorage {
   async getPlayerRanks(): Promise<PlayerRank[]> {
     // Use the Supabase API path /rest/v1/player_ranks via supabase client
     try {
+      console.log("Fetching ranks from Supabase...");
       const { data, error } = await supabase
         .from('player_ranks')
         .select('*')
         .order('rank_points', { ascending: false });
       
-      if (error) throw error;
-      return data as PlayerRank[];
+      if (error) {
+        console.error("Supabase specific error:", error);
+        throw error;
+      }
+      
+      if (!data || data.length === 0) {
+        console.log("Supabase returned no data, checking Drizzle...");
+        return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
+      }
+      
+      return data.map(item => ({
+        ...item,
+        updatedAt: item.updated_at ? new Date(item.updated_at) : new Date()
+      })) as PlayerRank[];
     } catch (error) {
       console.error("Supabase error, falling back to Drizzle:", error);
       return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
