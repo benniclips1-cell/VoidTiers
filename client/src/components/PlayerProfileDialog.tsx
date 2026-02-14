@@ -1,6 +1,7 @@
 import { Player, Ranking } from "@/hooks/use-players";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 import { 
   Dialog, 
   DialogContent, 
@@ -81,12 +82,26 @@ interface PlayerProfileDialogProps {
 }
 
 export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: PlayerProfileDialogProps) {
+  const [hoveredRanking, setHoveredRanking] = useState<Ranking | null>(null);
+
   const totalPoints = player.rankings.reduce((sum, r) => {
     const label = r.tierLabel as keyof typeof RANK_POINTS;
     return sum + (RANK_POINTS[label] || 0);
   }, 0);
 
   const titleInfo = getTitle(totalPoints);
+
+  const displayPoints = hoveredRanking 
+    ? (RANK_POINTS[hoveredRanking.tierLabel as keyof typeof RANK_POINTS] || 0)
+    : totalPoints;
+
+  const displayLabel = hoveredRanking 
+    ? hoveredRanking.category.name.toUpperCase()
+    : "OVERALL";
+
+  const displayIcon = hoveredRanking
+    ? AssetMap[hoveredRanking.category.icon] || overallIcon
+    : overallIcon;
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -134,15 +149,22 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
           </a>
 
           <div className="w-full space-y-6">
-            <div>
+            <div className="transition-all duration-200">
               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">Position</h4>
-              <div className="rounded-lg p-4 flex items-center justify-between">
-                <span className="text-2xl font-bold">{rank ? `${rank}.` : 'N/A'}</span>
-                <div className="flex items-center gap-3">
-                  <img src={overallIcon} alt="Overall" className="w-5 h-5 object-contain" />
-                  <span className="font-bold uppercase tracking-wider">Overall</span>
-                  <span className="text-muted-foreground">({totalPoints} points)</span>
+              <div className="rounded-lg p-4 flex flex-col gap-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold">{rank ? `${rank}.` : '1.'}</span>
+                  <div className="flex items-center gap-3">
+                    <img src={displayIcon} alt={displayLabel} className="w-5 h-5 object-contain" />
+                    <span className="font-bold uppercase tracking-wider">{displayLabel}</span>
+                    <span className="text-muted-foreground">({displayPoints} points)</span>
+                  </div>
                 </div>
+                {hoveredRanking && (
+                  <div className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+                    {hoveredRanking.tierLabel} points
+                  </div>
+                )}
               </div>
             </div>
 
@@ -153,15 +175,29 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
                   const assetIcon = AssetMap[ranking.category.icon];
                   const Icon = IconMap[ranking.category.icon] || Globe;
                   return (
-                    <div key={ranking.id} className="flex flex-col items-center gap-1.5">
-                      <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center p-2 border border-white/10">
+                    <div 
+                      key={ranking.id} 
+                      className="flex flex-col items-center gap-1.5 cursor-pointer group"
+                      onMouseEnter={() => setHoveredRanking(ranking)}
+                      onMouseLeave={() => setHoveredRanking(null)}
+                    >
+                      <div className={cn(
+                        "w-10 h-10 rounded-full flex items-center justify-center p-2 border transition-all duration-200",
+                        hoveredRanking?.id === ranking.id 
+                          ? "bg-white/10 border-white/30 scale-110" 
+                          : "bg-white/5 border-white/10"
+                      )}>
                         {assetIcon ? (
                           <img src={assetIcon} alt={ranking.category.name} className="w-5 h-5 object-contain" />
                         ) : (
                           <Icon className="w-5 h-5 text-primary" />
                         )}
                       </div>
-                      <span className={cn("text-[10px] px-1.5 py-0.5 rounded font-bold uppercase", getRankStyle(ranking.tierLabel))}>
+                      <span className={cn(
+                        "text-[10px] px-1.5 py-0.5 rounded font-bold uppercase transition-all duration-200", 
+                        getRankStyle(ranking.tierLabel),
+                        hoveredRanking?.id === ranking.id ? "scale-105" : ""
+                      )}>
                         {ranking.tierLabel}
                       </span>
                     </div>
@@ -181,3 +217,4 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
     </Dialog>
   );
 }
+
