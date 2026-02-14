@@ -173,7 +173,7 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
               <div className="rounded-lg p-4 grid grid-cols-4 gap-4 justify-items-center">
                 {[
                   "vanilla", "uhc", "pot", "nethop", 
-                  "smp", "sword", "axe", "mace"
+                  "smp", "sword", "axe", "mace", "crystal", "ltms"
                 ].map((slug) => {
                   const ranking = player.rankings.find(r => r.category.icon === slug);
                   const assetIcon = AssetMap[slug] || overallIcon;

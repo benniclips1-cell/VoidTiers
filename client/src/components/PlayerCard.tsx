@@ -140,7 +140,7 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
           </div>
 
           <div className="md:col-span-6 flex flex-wrap gap-3 justify-end">
-            {player.rankings.slice(0, 5).map((ranking) => {
+            {player.rankings.map((ranking) => {
               const assetIcon = AssetMap[ranking.category.icon];
               const Icon = IconMap[ranking.category.icon] || Globe;
               return (
