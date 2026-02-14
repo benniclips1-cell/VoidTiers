@@ -4,60 +4,65 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function SupabaseDemo() {
-  const { data: tables, isLoading, error } = useQuery({
+  const { data: connectionStatus, isLoading } = useQuery({
     queryKey: ["/api/supabase-test"],
     queryFn: async () => {
-      // This is just a test to see if we can connect
-      // In a real app, you'd do something like supabase.from('your_table').select('*')
-      const { data, error } = await supabase.from('test_connection').select('*').limit(1);
-      if (error && error.code !== 'PGRST116') { // PGRST116 is "no rows returned" or table doesn't exist
-         console.warn("Supabase connection check:", error.message);
+      // Direct check of variables first
+      const url = import.meta.env.VITE_SUPABASE_URL;
+      const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      
+      if (!url || !key) {
+        throw new Error("Umgebungsvariablen fehlen im Browser");
       }
-      return data || [];
-    }
+
+      // Try a simple ping or select
+      const { error } = await supabase.from('player_ranks').select('id').limit(1);
+      
+      // If table doesn't exist, that's actually a successful connection to Supabase itself
+      if (error && error.code === 'PGRST116') return { status: 'connected', detail: 'Verbunden (Tabelle leer)' };
+      if (error && error.code === '42P01') return { status: 'connected', detail: 'Verbunden (Tabelle player_ranks fehlt noch)' };
+      if (error) throw error;
+      
+      return { status: 'connected', detail: 'Vollständig verbunden und Tabelle gefunden' };
+    },
+    retry: false
   });
 
   return (
     <div className="p-8 space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Supabase Integration Demo</CardTitle>
+          <CardTitle>Supabase Status</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground mb-4">
-            Der Supabase-Client wurde erfolgreich unter <code>client/src/lib/supabase.ts</code> eingerichtet.
-          </p>
-          
-          <div className="space-y-2">
-            <h3 className="font-medium">Wie man ihn benutzt:</h3>
-            <pre className="p-4 bg-muted rounded-md text-xs overflow-auto">
-{`import { supabase } from "@/lib/supabase";
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <div className={`h-3 w-3 rounded-full ${isLoading ? 'bg-yellow-500' : connectionStatus ? 'bg-green-500' : 'bg-red-500'}`} />
+              <span className="font-medium">
+                {isLoading ? "Prüfe Verbindung..." : connectionStatus ? "Verbunden" : "Verbindungsfehler"}
+              </span>
+            </div>
 
-async function fetchData() {
-  const { data, error } = await supabase
-    .from('deine_tabelle')
-    .select('*');
-    
-  if (error) console.error(error);
-  return data;
-}`}
-            </pre>
-          </div>
-
-          <div className="mt-6 border-t pt-4">
-            <h3 className="font-medium mb-2">Verbindungsstatus:</h3>
-            {isLoading ? (
-              <Skeleton className="h-20 w-full" />
-            ) : error ? (
-              <div className="p-4 bg-destructive/10 text-destructive rounded-md text-sm">
-                Fehler beim Verbinden: {error instanceof Error ? error.message : "Unbekannter Fehler"}
-              </div>
-            ) : (
-              <div className="p-4 bg-green-500/10 text-green-600 dark:text-green-400 rounded-md text-sm">
-                Verbindung zum Supabase-Client initialisiert. 
-                (Hinweis: Wenn keine Tabelle 'test_connection' existiert, ist das für diesen Test okay).
-              </div>
+            {connectionStatus && (
+              <p className="text-sm text-muted-foreground">
+                {connectionStatus.detail}
+              </p>
             )}
+
+            <div className="p-4 bg-muted rounded-md">
+              <p className="text-xs font-mono break-all">
+                URL: {import.meta.env.VITE_SUPABASE_URL || "Nicht gesetzt"}
+              </p>
+            </div>
+
+            <div className="pt-4 border-t">
+              <h3 className="font-medium mb-2">Nächste Schritte:</h3>
+              <ul className="list-disc list-inside text-sm space-y-1">
+                <li>Stelle sicher, dass die Tabelle <code>player_ranks</code> in Supabase existiert.</li>
+                <li>Füge Testdaten in Supabase hinzu.</li>
+                <li>Die App wird versuchen, Daten automatisch von dort zu laden.</li>
+              </ul>
+            </div>
           </div>
         </CardContent>
       </Card>
