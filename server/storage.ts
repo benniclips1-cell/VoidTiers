@@ -29,6 +29,11 @@ export class DatabaseStorage implements IStorage {
         throw error;
       }
       
+      console.log(`Supabase returned ${data?.length || 0} rows`);
+      if (data) {
+        console.log("Sample data row:", JSON.stringify(data[0]));
+      }
+      
       if (!data || data.length === 0) {
         console.log("Supabase returned no data, checking Drizzle...");
         return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
@@ -36,16 +41,21 @@ export class DatabaseStorage implements IStorage {
       
       return data.map(item => ({
         id: item.id,
-        minecraftName: item.username || item.minecraft_name,
-        rankName: item.rank_name || item.tier,
-        rankPoints: item.points || item.rank_points,
-        gamemode: item.gamemode || item.mode,
+        minecraftName: item.username || item.minecraft_name || "Unknown",
+        rankName: item.rank_name || item.tier || "Unranked",
+        rankPoints: Number(item.points || item.rank_points || 0),
+        gamemode: item.gamemode || item.mode || "Unknown",
         region: item.region || "NA",
         updatedAt: item.updated_at ? new Date(item.updated_at) : new Date()
       })) as PlayerRank[];
     } catch (error) {
       console.error("Supabase error, falling back to Drizzle:", error);
-      return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
+      try {
+        return await db.select().from(playerRanks).orderBy(desc(playerRanks.rankPoints));
+      } catch (drizzleError) {
+        console.error("Drizzle also failed:", drizzleError);
+        return [];
+      }
     }
   }
 
