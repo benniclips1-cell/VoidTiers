@@ -133,7 +133,8 @@ export class DatabaseStorage implements IStorage {
       }
       
       // Map points to rank names based on new thresholds
-      for (const player of playersMap.values()) {
+      const playersArray = Array.from(playersMap.values());
+      for (const player of playersArray) {
         const p = player.points;
         if (p >= 400) player.rankName = "Combat Grandmaster";
         else if (p >= 250) player.rankName = "Combat Master";
@@ -144,7 +145,7 @@ export class DatabaseStorage implements IStorage {
         else player.rankName = "Rookie";
       }
       
-      return Array.from(playersMap.values()).sort((a, b) => b.points - a.points);
+      return playersArray.sort((a, b) => b.points - a.points);
     } catch (error) {
       console.error("Error in getPlayers:", error);
       return [];
