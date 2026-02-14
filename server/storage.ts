@@ -16,7 +16,7 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async getPlayerRanks(): Promise<PlayerRank[]> {
-    // Try to use Supabase client first if available, otherwise fallback to Drizzle
+    // Use the Supabase API path /rest/v1/player_ranks via supabase client
     try {
       const { data, error } = await supabase
         .from('player_ranks')
