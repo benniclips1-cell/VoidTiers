@@ -101,7 +101,8 @@ export class DatabaseStorage implements IStorage {
         }
         
         const player = playersMap.get(rank.minecraftName)!;
-        const gamemode = rank.gamemode?.toLowerCase() === 'crystal' ? 'Vanilla' : (rank.gamemode || "Unknown");
+        const g = rank.gamemode?.toLowerCase();
+        const gamemode = (g === 'crystal' || g === 'crytsal' || g === 'unknown') ? 'Vanilla' : (rank.gamemode || "Unknown");
         
         player.rankings.push({
           id: rank.id,
@@ -133,10 +134,10 @@ export class DatabaseStorage implements IStorage {
     try {
       // Definitive list of all expected gamemodes to ensure they appear even if no ranks exist yet
       const baseGamemodes = [
-        "Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace", "LTMs", "Crystal"
+        "Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace", "LTMs"
       ];
 
-      let dbGamemodes: (string | null)[] = [];
+      let dbGamemodes: string[] = [];
       try {
         // Try to fetch from Supabase first
         const { data, error } = await supabase
@@ -144,13 +145,21 @@ export class DatabaseStorage implements IStorage {
           .select('gamemode');
         
         if (!error && data) {
-          dbGamemodes = data.map(d => d.gamemode);
+          dbGamemodes = data.map(d => {
+            const g = d.gamemode?.toLowerCase();
+            if (g === 'crystal' || g === 'crytsal' || g === 'unknown') return 'Vanilla';
+            return d.gamemode;
+          });
         } else {
           // Fallback to Drizzle if Supabase fails
           const drizzleGamemodes = await db.select({ 
             gamemode: playerRanks.gamemode 
           }).from(playerRanks).groupBy(playerRanks.gamemode);
-          dbGamemodes = drizzleGamemodes.map(g => g.gamemode);
+          dbGamemodes = drizzleGamemodes.map(d => {
+            const g = d.gamemode?.toLowerCase();
+            if (g === 'crystal' || g === 'crytsal' || g === 'unknown') return 'Vanilla';
+            return d.gamemode;
+          });
         }
       } catch (dbError) {
         console.error("Database error in getCategories:", dbError);
