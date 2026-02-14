@@ -62,12 +62,6 @@ export function Navigation({ search, onSearchChange }: { search: string, onSearc
                   <SiDiscord className="w-6 h-6" />
                 </a>
               </Button>
-              <Button variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground hover:text-white">
-                <MessageSquare className="w-6 h-6" />
-              </Button>
-              <Button variant="ghost" size="icon" className="h-11 w-11 text-muted-foreground hover:text-white">
-                <Github className="w-6 h-6" />
-              </Button>
             </div>
           </div>
 
@@ -116,8 +110,6 @@ export function Navigation({ search, onSearchChange }: { search: string, onSearc
                 <a href="https://discord.gg/H7wZaUAP3T" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
                   <SiDiscord className="w-5 h-5" />
                 </a>
-                <MessageSquare className="w-5 h-5 text-muted-foreground" />
-                <Github className="w-5 h-5 text-muted-foreground" />
               </div>
             </div>
           </motion.div>

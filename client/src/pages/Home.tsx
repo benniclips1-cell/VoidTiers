@@ -3,17 +3,30 @@ import { CategoryBar } from "@/components/CategoryBar";
 import { PlayerCard } from "@/components/PlayerCard";
 import { PlayerProfileDialog } from "@/components/PlayerProfileDialog";
 import { usePlayers } from "@/hooks/use-players";
-import { Loader2, AlertCircle, Trophy, ChevronUp } from "lucide-react";
+import { Loader2, AlertCircle, Trophy, ChevronUp, Copy, Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState, useMemo } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState("overall");
   const [search, setSearch] = useState("");
   const [selectedPlayer, setSelectedPlayer] = useState<any>(null);
+  const [copied, setCopied] = useState(false);
   const { data: players, isLoading, error } = usePlayers();
+  const { toast } = useToast();
+
+  const copyIp = () => {
+    navigator.clipboard.writeText("melonprac.mcsh.io");
+    setCopied(true);
+    toast({
+      description: "IP copied to clipboard!",
+    });
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const filteredPlayers = useMemo(() => {
     if (!players) return [];
@@ -138,8 +151,8 @@ export default function Home() {
       <main className="flex-1 container mx-auto px-4 py-8">
         {/* Header Section */}
         {activeCategory === "overall" && (
-          <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
+          <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="flex-1">
               <motion.h1 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -151,6 +164,25 @@ export default function Home() {
                 The most comprehensive competitive Minecraft PVP tier list. Track your progress, compare stats, and climb the ladder.
               </p>
             </div>
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="bg-card/40 border border-white/10 rounded-xl p-4 flex flex-col gap-2 min-w-[240px]"
+            >
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">Server IP</span>
+              <div className="flex items-center justify-between gap-3 bg-black/20 rounded-lg p-2.5 border border-white/5 group">
+                <code className="text-sm font-mono text-white/90">melonprac.mcsh.io</code>
+                <Button 
+                  size="icon" 
+                  variant="ghost" 
+                  className="h-8 w-8 hover:bg-primary/20 hover:text-primary transition-colors"
+                  onClick={copyIp}
+                >
+                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                </Button>
+              </div>
+            </motion.div>
           </div>
         )}
 
