@@ -56,16 +56,18 @@ export class DatabaseStorage implements IStorage {
       const playersMap = new Map<string, PlayerWithRankings>();
       
       for (const rank of ranks) {
+        if (!rank.minecraftName) continue; // Skip ranks without a name
+
         if (!playersMap.has(rank.minecraftName)) {
           playersMap.set(rank.minecraftName, {
             id: rank.id, // Using the first rank ID as player ID
             username: rank.minecraftName,
             skinUrl: `https://mc-heads.net/avatar/${rank.minecraftName}`,
             region: rank.region || "NA",
-            rankName: rank.rankName,
+            rankName: rank.rankName || "Unranked",
             rankColor: "text-primary",
-            points: rank.rankPoints,
-            updatedAt: rank.updatedAt ? rank.updatedAt.toISOString() : new Date().toISOString(),
+            points: 0, // Initialize points
+            updatedAt: rank.updatedAt ? (typeof rank.updatedAt === 'string' ? rank.updatedAt : rank.updatedAt.toISOString()) : new Date().toISOString(),
             rankings: []
           });
         }
@@ -75,19 +77,19 @@ export class DatabaseStorage implements IStorage {
           id: rank.id,
           playerId: player.id,
           categoryId: 0, // Mock ID
-          tierLabel: rank.rankName,
+          tierLabel: rank.rankName || "Unranked",
           tierColor: "bg-primary/20 text-primary border-primary/50",
           category: {
             id: 0,
-            name: rank.gamemode,
-            slug: rank.gamemode.toLowerCase().replace(/\s+/g, '-'),
-            icon: rank.gamemode.toLowerCase().replace(/\s+/g, '-'),
+            name: rank.gamemode || "Unknown",
+            slug: (rank.gamemode || "unknown").toLowerCase().replace(/\s+/g, '-'),
+            icon: (rank.gamemode || "unknown").toLowerCase().replace(/\s+/g, '-'),
             type: "gamemode"
           }
         });
         
         // Points should be total points across all modes
-        player.points += rank.rankPoints;
+        player.points += (rank.rankPoints || 0);
       }
       
       return Array.from(playersMap.values()).sort((a, b) => b.points - a.points);
