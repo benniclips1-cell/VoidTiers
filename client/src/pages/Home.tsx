@@ -258,17 +258,17 @@ export default function Home() {
                       transition={{ duration: 0.2, delay: index * 0.03 }}
                       data-testid={`retired-player-${player.id}`}
                       onClick={() => setSelectedPlayer(player)}
-                      className="flex items-center gap-4 px-4 py-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors cursor-pointer group opacity-60 hover:opacity-90"
+                      className="flex items-center gap-4 px-4 py-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors cursor-pointer group"
                     >
                       <div className="w-8 text-center font-mono text-sm font-bold text-muted-foreground/40">
                         {index + 1}
                       </div>
-                      <Avatar className="h-9 w-9 rounded-sm grayscale">
+                      <Avatar className="h-9 w-9 rounded-sm">
                         <AvatarImage src={player.skinUrl} alt={player.username} />
                         <AvatarFallback className="text-xs">{player.username.substring(0, 2).toUpperCase()}</AvatarFallback>
                       </Avatar>
                       <div className="flex-1 min-w-0 flex items-center gap-3">
-                        <span className="font-medium text-sm text-muted-foreground group-hover:text-white transition-colors truncate">
+                        <span className="font-medium text-sm text-foreground truncate">
                           {player.username}
                         </span>
                         {player.region && (

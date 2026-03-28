@@ -118,11 +118,8 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
           </button>
 
           <div className="relative mb-6">
-            <div className={cn(
-              "absolute -inset-1 rounded-full blur-lg opacity-50",
-              player.retired ? "bg-gradient-to-br from-gray-500 to-gray-700" : "bg-gradient-to-br from-primary to-purple-600"
-            )}></div>
-            <Avatar className={cn("h-24 w-24 border-4 border-[#111827] relative", player.retired && "grayscale")}>
+            <div className="absolute -inset-1 bg-gradient-to-br from-primary to-purple-600 rounded-full blur-lg opacity-50"></div>
+            <Avatar className="h-24 w-24 border-4 border-[#111827] relative">
               <AvatarImage src={player.skinUrl} />
               <AvatarFallback>{player.username[0]}</AvatarFallback>
             </Avatar>
