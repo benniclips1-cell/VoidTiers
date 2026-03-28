@@ -197,7 +197,7 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
                         "flex flex-col items-center gap-2 cursor-pointer group transition-all duration-200",
                         !ranking && "opacity-20 hover:opacity-40"
                       )}
-                      onMouseEnter={() => ranking && !isRetired && setHoveredRanking(ranking)}
+                      onMouseEnter={() => ranking && setHoveredRanking(ranking)}
                       onMouseLeave={() => setHoveredRanking(null)}
                     >
                       <div className="flex flex-col items-center gap-1">
@@ -208,10 +208,10 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
                         )}
                         <div className={cn(
                           "w-12 h-12 rounded-full flex items-center justify-center p-2.5 border transition-all duration-200",
-                          isRetired
-                            ? "bg-white/5 border-white/10 opacity-50"
-                            : hoveredRanking?.category.icon === slug 
-                              ? "bg-white/10 border-white/30 scale-110 shadow-lg shadow-primary/20" 
+                          hoveredRanking?.category.icon === slug
+                            ? "bg-white/10 border-white/30 scale-110 shadow-lg shadow-primary/20"
+                            : isRetired
+                              ? "bg-white/5 border-white/10 opacity-50"
                               : "bg-white/5 border-white/10"
                         )}>
                           <img src={assetIcon} alt={slug} className={cn("w-6 h-6 object-contain", isRetired && "grayscale opacity-60")} />
@@ -222,7 +222,7 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
                         isRetired
                           ? "bg-white/5 text-muted-foreground/50 border border-white/10"
                           : ranking ? getRankStyle(ranking.tierLabel) : "bg-white/5 text-muted-foreground",
-                        !isRetired && hoveredRanking?.category.icon === slug ? "scale-110" : ""
+                        hoveredRanking?.category.icon === slug ? "scale-110" : ""
                       )}>
                         {ranking ? ranking.tierLabel : "-"}
                       </span>
