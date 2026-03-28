@@ -200,32 +200,26 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
                       onMouseEnter={() => ranking && setHoveredRanking(ranking)}
                       onMouseLeave={() => setHoveredRanking(null)}
                     >
-                      <div className="flex flex-col items-center gap-1">
-                        {isRetired && (
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 bg-white/5 px-1.5 py-0.5 rounded border border-white/10">
-                            Retired
-                          </span>
-                        )}
-                        <div className={cn(
-                          "w-12 h-12 rounded-full flex items-center justify-center p-2.5 border transition-all duration-200",
-                          hoveredRanking?.category.icon === slug
-                            ? "bg-white/10 border-white/30 scale-110 shadow-lg shadow-primary/20"
-                            : isRetired
-                              ? "bg-white/5 border-white/10 opacity-50"
-                              : "bg-white/5 border-white/10"
-                        )}>
-                          <img src={assetIcon} alt={slug} className={cn("w-6 h-6 object-contain", isRetired && "grayscale opacity-60")} />
-                        </div>
+                      <div className={cn(
+                        "w-12 h-12 rounded-full flex items-center justify-center p-2.5 border transition-all duration-200",
+                        hoveredRanking?.category.icon === slug
+                          ? "bg-white/10 border-white/30 scale-110 shadow-lg shadow-primary/20"
+                          : "bg-white/5 border-white/10"
+                      )}>
+                        <img src={assetIcon} alt={slug} className="w-6 h-6 object-contain" />
                       </div>
                       <span className={cn(
                         "text-[11px] px-2 py-0.5 rounded font-bold uppercase transition-all duration-200 min-w-[36px] text-center", 
-                        isRetired
-                          ? "bg-white/5 text-muted-foreground/50 border border-white/10"
-                          : ranking ? getRankStyle(ranking.tierLabel) : "bg-white/5 text-muted-foreground",
+                        ranking ? getRankStyle(ranking.tierLabel) : "bg-white/5 text-muted-foreground",
                         hoveredRanking?.category.icon === slug ? "scale-110" : ""
                       )}>
                         {ranking ? ranking.tierLabel : "-"}
                       </span>
+                      {isRetired && (
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 bg-white/5 px-1.5 py-0.5 rounded border border-white/10">
+                          Retired
+                        </span>
+                      )}
                     </div>
                   );
                 })}
