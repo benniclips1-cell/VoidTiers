@@ -46,6 +46,7 @@ export class DatabaseStorage implements IStorage {
         rankPoints: Number(item.rank_points || 0),
         gamemode: item.gamemode || "Unknown",
         region: item.region || "NA",
+        retired: item.retired ?? 0,
         updatedAt: item.updated_at ? new Date(item.updated_at) : new Date()
       })) as PlayerRank[];
     } catch (error) {
@@ -96,6 +97,7 @@ export class DatabaseStorage implements IStorage {
             rankColor: "text-primary",
             points: 0, // Initialize points
             updatedAt: rank.updatedAt ? (typeof rank.updatedAt === 'string' ? rank.updatedAt : rank.updatedAt.toISOString()) : new Date().toISOString(),
+            retired: (rank as any).retired === 1 || (rank as any).retired === true,
             rankings: []
           });
         }

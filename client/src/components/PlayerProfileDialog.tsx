@@ -10,7 +10,7 @@ import {
   DialogClose
 } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { Trophy, Globe, X, ExternalLink, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame } from "lucide-react";
+import { Trophy, Globe, X, ExternalLink, Shield, Skull, Zap, Crosshair, Crown, Heart, Box, Flame, Archive } from "lucide-react";
 
 import axeIcon from "@assets/axe_1771022870982.png";
 import maceIcon from "@assets/mace_1771022870981.png";
@@ -118,17 +118,31 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
           </button>
 
           <div className="relative mb-6">
-            <div className="absolute -inset-1 bg-gradient-to-br from-primary to-purple-600 rounded-full blur-lg opacity-50"></div>
-            <Avatar className="h-24 w-24 border-4 border-[#111827] relative">
+            <div className={cn(
+              "absolute -inset-1 rounded-full blur-lg opacity-50",
+              player.retired ? "bg-gradient-to-br from-gray-500 to-gray-700" : "bg-gradient-to-br from-primary to-purple-600"
+            )}></div>
+            <Avatar className={cn("h-24 w-24 border-4 border-[#111827] relative", player.retired && "grayscale")}>
               <AvatarImage src={player.skinUrl} />
               <AvatarFallback>{player.username[0]}</AvatarFallback>
             </Avatar>
           </div>
 
-          <h2 className="text-3xl font-bold mb-2">{player.username}</h2>
+          <h2 className="text-3xl font-bold mb-2 flex items-center gap-3">
+            {player.username}
+            {player.retired && (
+              <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-white/5 border border-white/10 text-muted-foreground">
+                <Archive className="w-3 h-3" />
+                Retired
+              </span>
+            )}
+          </h2>
           
-          <div className={cn("px-4 py-1 rounded-full border text-sm font-bold uppercase tracking-widest mb-4", titleInfo.bg, titleInfo.color)}>
-            {titleInfo.name}
+          <div className={cn(
+            "px-4 py-1 rounded-full border text-sm font-bold uppercase tracking-widest mb-4",
+            player.retired ? "bg-white/5 border-white/10 text-muted-foreground" : cn(titleInfo.bg, titleInfo.color)
+          )}>
+            {player.retired ? "Retired" : titleInfo.name}
           </div>
 
           <p className="text-muted-foreground flex items-center gap-2 mb-8 text-sm">

@@ -14,6 +14,7 @@ export const playerRanks = pgTable("player_ranks", {
   rankPoints: integer("rank_points").notNull().default(0),
   region: varchar("region", { length: 10 }),
   testerId: varchar("tester_id", { length: 255 }),
+  retired: integer("retired").default(0),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -41,6 +42,7 @@ export type PlayerWithRankings = {
   rankColor: string;
   points: number;
   updatedAt: string;
+  retired: boolean;
   rankings: {
     id: number;
     playerId: number;

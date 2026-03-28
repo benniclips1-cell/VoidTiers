@@ -30,6 +30,7 @@ export interface Player {
   rankColor: string;
   points: number;
   updatedAt: string;
+  retired: boolean;
   rankings: Ranking[];
 }
 

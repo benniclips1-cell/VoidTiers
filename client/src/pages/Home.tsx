@@ -3,8 +3,8 @@ import { CategoryBar } from "@/components/CategoryBar";
 import { PlayerCard } from "@/components/PlayerCard";
 import { PlayerProfileDialog } from "@/components/PlayerProfileDialog";
 import { usePlayers } from "@/hooks/use-players";
-import { Loader2, AlertCircle, Trophy, ChevronUp, Copy, Check } from "lucide-react";
-import { motion } from "framer-motion";
+import { Loader2, Trophy, ChevronUp, Copy, Check, Archive, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedPlayer, setSelectedPlayer] = useState<any>(null);
   const [copied, setCopied] = useState(false);
+  const [retiredOpen, setRetiredOpen] = useState(false);
   const { data: players, isLoading, error } = usePlayers();
   const { toast } = useToast();
 
@@ -31,17 +32,24 @@ export default function Home() {
   const filteredPlayers = useMemo(() => {
     if (!players) return [];
     const filtered = [...players]
-      .filter(p => p.username.toLowerCase().includes(search.toLowerCase()));
+      .filter(p => !p.retired && p.username.toLowerCase().includes(search.toLowerCase()));
 
     if (activeCategory === "overall") {
       return filtered.sort((a, b) => {
         const diff = (b.points || 0) - (a.points || 0);
         if (diff !== 0) return diff;
-        return a.username.localeCompare(b.username); // Stable sort for same points
+        return a.username.localeCompare(b.username);
       });
     }
     return filtered;
   }, [players, search, activeCategory]);
+
+  const retiredPlayers = useMemo(() => {
+    if (!players) return [];
+    return [...players]
+      .filter(p => p.retired && p.username.toLowerCase().includes(search.toLowerCase()))
+      .sort((a, b) => a.username.localeCompare(b.username));
+  }, [players, search]);
 
   const tieredPlayers = useMemo(() => {
     if (!filteredPlayers || activeCategory === "overall") return null;
@@ -221,6 +229,83 @@ export default function Home() {
               {Object.entries(tieredPlayers).map(([title, players], idx) => (
                 <TierColumn key={title} title={title} players={players} index={idx} />
               ))}
+            </div>
+          )}
+
+          {/* Retired Players Section */}
+          {!isLoading && retiredPlayers.length > 0 && (
+            <div className="mt-8">
+              <button
+                data-testid="toggle-retired-section"
+                onClick={() => setRetiredOpen(prev => !prev)}
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-white/10 bg-card/30 hover:bg-card/50 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <Archive className="w-5 h-5 text-muted-foreground group-hover:text-white transition-colors" />
+                  <span className="font-display font-bold text-muted-foreground group-hover:text-white transition-colors">
+                    Retired Players
+                  </span>
+                  <span className="text-xs font-bold bg-white/5 border border-white/10 text-muted-foreground px-2 py-0.5 rounded-full">
+                    {retiredPlayers.length}
+                  </span>
+                </div>
+                <ChevronDown className={cn(
+                  "w-4 h-4 text-muted-foreground transition-transform duration-300",
+                  retiredOpen && "rotate-180"
+                )} />
+              </button>
+
+              <AnimatePresence>
+                {retiredOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-2 rounded-xl border border-white/5 bg-card/20 overflow-hidden">
+                      {retiredPlayers.map((player) => (
+                        <div
+                          key={player.id}
+                          data-testid={`retired-player-${player.id}`}
+                          onClick={() => setSelectedPlayer(player)}
+                          className="flex items-center gap-4 px-4 py-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors cursor-pointer group opacity-60 hover:opacity-80"
+                        >
+                          <Avatar className="h-8 w-8 rounded-sm grayscale">
+                            <AvatarImage src={player.skinUrl} alt={player.username} />
+                            <AvatarFallback className="text-xs">{player.username.substring(0, 2).toUpperCase()}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1 min-w-0 flex items-center gap-3">
+                            <span className="font-medium text-sm text-muted-foreground group-hover:text-white transition-colors truncate">
+                              {player.username}
+                            </span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-muted-foreground/60 shrink-0">
+                              Retired
+                            </span>
+                            {player.region && (
+                              <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-muted-foreground/50 shrink-0">
+                                {player.region}
+                              </span>
+                            )}
+                          </div>
+                          <div className="hidden md:flex items-center gap-2 flex-wrap justify-end">
+                            {player.rankings.map((ranking) => (
+                              <span
+                                key={ranking.id}
+                                className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 text-muted-foreground/50 border border-white/5"
+                              >
+                                {ranking.category.name}: {ranking.tierLabel}
+                              </span>
+                            ))}
+                          </div>
+                          <ChevronUp className="w-4 h-4 text-muted-foreground/20 group-hover:text-muted-foreground/50 shrink-0 transition-colors" />
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           )}
         </div>
