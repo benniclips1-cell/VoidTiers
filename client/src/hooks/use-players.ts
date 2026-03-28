@@ -12,6 +12,7 @@ export interface Ranking {
   categoryId: number;
   tierLabel: string;
   tierColor: string;
+  retired: boolean;
   category: {
     id: number;
     name: string;

@@ -97,7 +97,7 @@ export class DatabaseStorage implements IStorage {
             rankColor: "text-primary",
             points: 0, // Initialize points
             updatedAt: rank.updatedAt ? (typeof rank.updatedAt === 'string' ? rank.updatedAt : rank.updatedAt.toISOString()) : new Date().toISOString(),
-            retired: (rank as any).retired === 1 || (rank as any).retired === true,
+            retired: false, // Will be computed after all rankings are added
             rankings: []
           });
         }
@@ -115,12 +115,15 @@ export class DatabaseStorage implements IStorage {
         const tierLabel = rank.rankName || "Unranked";
         const calculatedPoints = RANK_POINTS_MAP[tierLabel.toUpperCase()] || 0;
 
+        const isRankingRetired = (rank as any).retired === 1 || (rank as any).retired === true;
+
         player.rankings.push({
           id: rank.id,
           playerId: player.id,
           categoryId: 0, // Mock ID
           tierLabel: tierLabel,
           tierColor: "bg-primary/20 text-primary border-primary/50",
+          retired: isRankingRetired,
           category: {
             id: 0,
             name: gamemode,
@@ -130,10 +133,19 @@ export class DatabaseStorage implements IStorage {
           }
         });
         
-        // Points should be total points across all modes based on tiers
-        player.points += calculatedPoints;
+        // Only count points from non-retired gamemode rankings
+        if (!isRankingRetired) {
+          player.points += calculatedPoints;
+        }
       }
       
+      // Compute player-level retired: only if ALL rankings are retired
+      for (const player of playersMap.values()) {
+        if (player.rankings.length > 0) {
+          player.retired = player.rankings.every(r => r.retired);
+        }
+      }
+
       // Map points to rank names based on new thresholds
       const playersArray = Array.from(playersMap.values());
       for (const player of playersArray) {

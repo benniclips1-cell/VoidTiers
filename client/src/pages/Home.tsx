@@ -62,7 +62,7 @@ export default function Home() {
     };
 
     filteredPlayers.forEach(player => {
-      const ranking = player.rankings.find((r: any) => r.category.slug === activeCategory);
+      const ranking = player.rankings.find((r: any) => r.category.slug === activeCategory && !r.retired);
       if (ranking) {
         const label = ranking.tierLabel.toUpperCase();
         if (label.includes("1")) tiers["Tier 1"].push(player);
