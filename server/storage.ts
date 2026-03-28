@@ -133,10 +133,8 @@ export class DatabaseStorage implements IStorage {
           }
         });
         
-        // Only count points from non-retired gamemode rankings
-        if (!isRankingRetired) {
-          player.points += calculatedPoints;
-        }
+        // Count points from all rankings including retired ones
+        player.points += calculatedPoints;
       }
       
       // Compute player-level retired: only if ALL rankings are retired

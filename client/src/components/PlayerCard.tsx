@@ -75,7 +75,7 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
     return () => window.removeEventListener('open-player-dialog', handleOpen as any);
   }, [player.id]);
 
-  const totalPoints = player.rankings.filter(r => !r.retired).reduce((sum, r) => {
+  const totalPoints = player.rankings.reduce((sum, r) => {
     const label = r.tierLabel as keyof typeof RANK_POINTS;
     return sum + (RANK_POINTS[label] || 0);
   }, 0);
