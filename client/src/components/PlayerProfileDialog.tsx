@@ -168,6 +168,11 @@ export function PlayerProfileDialog({ player, isOpen, onOpenChange, rank }: Play
                   <div className="flex items-center gap-3">
                     <img src={displayIcon} alt={displayLabel} className="w-5 h-5 object-contain" />
                     <span className="font-bold uppercase tracking-wider">{displayLabel}</span>
+                    {hoveredRanking?.retired && (
+                      <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-muted-foreground/60">
+                        Retired
+                      </span>
+                    )}
                     <span className="text-muted-foreground">({displayPoints} points)</span>
                   </div>
                 </div>

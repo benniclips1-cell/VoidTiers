@@ -140,7 +140,7 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
           </div>
 
           <div className="md:col-span-6 flex flex-wrap gap-3 justify-end">
-            {player.rankings.filter(r => !r.retired).map((ranking) => {
+            {player.rankings.map((ranking) => {
               const assetIcon = AssetMap[ranking.category.icon];
               const Icon = IconMap[ranking.category.icon] || Globe;
               return (
@@ -156,9 +156,15 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
                   <span className="text-xs uppercase font-bold text-muted-foreground mr-1">
                     {ranking.category.slug.substring(0, 3)}
                   </span>
-                  <span className={cn("rank-badge scale-125 origin-right", getRankStyle(ranking.tierLabel))}>
-                    {ranking.tierLabel}
-                  </span>
+                  {ranking.retired ? (
+                    <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-muted-foreground/60">
+                      Retired
+                    </span>
+                  ) : (
+                    <span className={cn("rank-badge scale-125 origin-right", getRankStyle(ranking.tierLabel))}>
+                      {ranking.tierLabel}
+                    </span>
+                  )}
                 </div>
               );
             })}
