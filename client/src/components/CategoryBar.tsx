@@ -1,7 +1,7 @@
 import { useCategories } from "@/hooks/use-categories";
 import { 
   Sword, Shield, Skull, Zap, Crosshair, 
-  Crown, Heart, Globe, Box, Flame 
+  Crown, Heart, Globe, Box, Flame, Archive
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -87,6 +87,24 @@ export function CategoryBar({
               </button>
             );
           })}
+
+          {/* Divider */}
+          <div className="w-px h-8 bg-white/10 mx-2 shrink-0" />
+
+          {/* Retired Tab */}
+          <button
+            data-testid="category-retired"
+            onClick={() => onCategoryChange("retired")}
+            className={cn(
+              "flex items-center gap-3 px-6 py-3 rounded-full text-lg font-bold transition-all duration-200",
+              activeCategory === "retired"
+                ? "text-gray-400 bg-white/10"
+                : "text-muted-foreground hover:text-gray-300 hover:bg-white/5"
+            )}
+          >
+            <Archive className={cn("w-7 h-7", activeCategory === "retired" && "opacity-80")} />
+            Retired
+          </button>
         </div>
       </div>
     </div>

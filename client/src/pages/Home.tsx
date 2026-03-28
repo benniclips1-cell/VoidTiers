@@ -3,8 +3,8 @@ import { CategoryBar } from "@/components/CategoryBar";
 import { PlayerCard } from "@/components/PlayerCard";
 import { PlayerProfileDialog } from "@/components/PlayerProfileDialog";
 import { usePlayers } from "@/hooks/use-players";
-import { Loader2, Trophy, ChevronUp, Copy, Check, Archive, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Loader2, Trophy, ChevronUp, Copy, Check, Archive } from "lucide-react";
+import { motion } from "framer-motion";
 import { useState, useMemo } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,6 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedPlayer, setSelectedPlayer] = useState<any>(null);
   const [copied, setCopied] = useState(false);
-  const [retiredOpen, setRetiredOpen] = useState(false);
   const { data: players, isLoading, error } = usePlayers();
   const { toast } = useToast();
 
@@ -224,7 +223,7 @@ export default function Home() {
             </>
           )}
 
-          {!isLoading && activeCategory !== "overall" && tieredPlayers && (
+          {!isLoading && activeCategory !== "overall" && activeCategory !== "retired" && tieredPlayers && (
             <div className="flex flex-col lg:flex-row gap-4 overflow-x-auto pb-8">
               {Object.entries(tieredPlayers).map(([title, players], idx) => (
                 <TierColumn key={title} title={title} players={players} index={idx} />
@@ -232,81 +231,68 @@ export default function Home() {
             </div>
           )}
 
-          {/* Retired Players Section */}
-          {!isLoading && retiredPlayers.length > 0 && (
-            <div className="mt-8">
-              <button
-                data-testid="toggle-retired-section"
-                onClick={() => setRetiredOpen(prev => !prev)}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-white/10 bg-card/30 hover:bg-card/50 transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <Archive className="w-5 h-5 text-muted-foreground group-hover:text-white transition-colors" />
-                  <span className="font-display font-bold text-muted-foreground group-hover:text-white transition-colors">
-                    Retired Players
-                  </span>
-                  <span className="text-xs font-bold bg-white/5 border border-white/10 text-muted-foreground px-2 py-0.5 rounded-full">
-                    {retiredPlayers.length}
-                  </span>
-                </div>
-                <ChevronDown className={cn(
-                  "w-4 h-4 text-muted-foreground transition-transform duration-300",
-                  retiredOpen && "rotate-180"
-                )} />
-              </button>
+          {/* Retired Tab View */}
+          {!isLoading && activeCategory === "retired" && (
+            <>
+              <div className="mb-6 flex items-center gap-3">
+                <Archive className="w-6 h-6 text-muted-foreground" />
+                <h2 className="text-2xl font-display font-bold text-muted-foreground">
+                  Retired Players
+                </h2>
+                <span className="text-xs font-bold bg-white/5 border border-white/10 text-muted-foreground px-2 py-0.5 rounded-full">
+                  {retiredPlayers.length}
+                </span>
+              </div>
 
-              <AnimatePresence>
-                {retiredOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="mt-2 rounded-xl border border-white/5 bg-card/20 overflow-hidden">
-                      {retiredPlayers.map((player) => (
-                        <div
-                          key={player.id}
-                          data-testid={`retired-player-${player.id}`}
-                          onClick={() => setSelectedPlayer(player)}
-                          className="flex items-center gap-4 px-4 py-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors cursor-pointer group opacity-60 hover:opacity-80"
-                        >
-                          <Avatar className="h-8 w-8 rounded-sm grayscale">
-                            <AvatarImage src={player.skinUrl} alt={player.username} />
-                            <AvatarFallback className="text-xs">{player.username.substring(0, 2).toUpperCase()}</AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1 min-w-0 flex items-center gap-3">
-                            <span className="font-medium text-sm text-muted-foreground group-hover:text-white transition-colors truncate">
-                              {player.username}
-                            </span>
-                            <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-muted-foreground/60 shrink-0">
-                              Retired
-                            </span>
-                            {player.region && (
-                              <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-muted-foreground/50 shrink-0">
-                                {player.region}
-                              </span>
-                            )}
-                          </div>
-                          <div className="hidden md:flex items-center gap-2 flex-wrap justify-end">
-                            {player.rankings.map((ranking) => (
-                              <span
-                                key={ranking.id}
-                                className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 text-muted-foreground/50 border border-white/5"
-                              >
-                                {ranking.category.name}: {ranking.tierLabel}
-                              </span>
-                            ))}
-                          </div>
-                          <ChevronUp className="w-4 h-4 text-muted-foreground/20 group-hover:text-muted-foreground/50 shrink-0 transition-colors" />
-                        </div>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+              {retiredPlayers.length === 0 ? (
+                <div className="text-center py-20 text-muted-foreground">
+                  Keine retired Spieler gefunden.
+                </div>
+              ) : (
+                <div className="rounded-xl border border-white/5 bg-card/20 overflow-hidden">
+                  {retiredPlayers.map((player, index) => (
+                    <motion.div
+                      key={player.id}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2, delay: index * 0.03 }}
+                      data-testid={`retired-player-${player.id}`}
+                      onClick={() => setSelectedPlayer(player)}
+                      className="flex items-center gap-4 px-4 py-3 border-b border-white/5 last:border-b-0 hover:bg-white/5 transition-colors cursor-pointer group opacity-60 hover:opacity-90"
+                    >
+                      <div className="w-8 text-center font-mono text-sm font-bold text-muted-foreground/40">
+                        {index + 1}
+                      </div>
+                      <Avatar className="h-9 w-9 rounded-sm grayscale">
+                        <AvatarImage src={player.skinUrl} alt={player.username} />
+                        <AvatarFallback className="text-xs">{player.username.substring(0, 2).toUpperCase()}</AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0 flex items-center gap-3">
+                        <span className="font-medium text-sm text-muted-foreground group-hover:text-white transition-colors truncate">
+                          {player.username}
+                        </span>
+                        {player.region && (
+                          <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-muted-foreground/50 shrink-0">
+                            {player.region}
+                          </span>
+                        )}
+                      </div>
+                      <div className="hidden md:flex items-center gap-2 flex-wrap justify-end">
+                        {player.rankings.map((ranking) => (
+                          <span
+                            key={ranking.id}
+                            className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 text-muted-foreground/50 border border-white/5"
+                          >
+                            {ranking.category.name}: {ranking.tierLabel}
+                          </span>
+                        ))}
+                      </div>
+                      <ChevronUp className="w-4 h-4 text-muted-foreground/20 group-hover:text-muted-foreground/50 shrink-0 transition-colors" />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>
@@ -324,7 +310,9 @@ export default function Home() {
           player={selectedPlayer} 
           isOpen={!!selectedPlayer} 
           onOpenChange={(open) => !open && setSelectedPlayer(null)}
-          rank={filteredPlayers.findIndex(p => p.id === selectedPlayer.id) + 1}
+          rank={selectedPlayer.retired
+            ? retiredPlayers.findIndex(p => p.id === selectedPlayer.id) + 1
+            : filteredPlayers.findIndex(p => p.id === selectedPlayer.id) + 1}
         />
       )}
     </div>
