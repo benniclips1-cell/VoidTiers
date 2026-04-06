@@ -20,7 +20,7 @@ export default function Home() {
   const { toast } = useToast();
 
   const copyIp = () => {
-    navigator.clipboard.writeText("melonprac.mcsh.io");
+    navigator.clipboard.writeText("");
     setCopied(true);
     toast({
       description: "IP copied to clipboard!",
@@ -165,7 +165,7 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-4xl md:text-5xl font-display font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent mb-2"
               >
-                MelonTiers Rankings
+                VoidTiers Rankings
               </motion.h1>
               <p className="text-muted-foreground text-lg max-w-2xl">
                 The most comprehensive competitive Minecraft PVP tier list. Track your progress, compare stats, and climb the ladder.
@@ -179,7 +179,7 @@ export default function Home() {
             >
               <span className="text-xs font-bold uppercase tracking-widest text-primary">Server IP</span>
               <div className="flex items-center justify-between gap-3 bg-black/20 rounded-lg p-2.5 border border-white/5 group">
-                <code className="text-sm font-mono text-white/90">melonprac.mcsh.io</code>
+                <code className="text-sm font-mono text-white/90"></code>
                 <Button 
                   size="icon" 
                   variant="ghost" 
@@ -300,7 +300,7 @@ export default function Home() {
       <footer className="border-t border-white/5 bg-background/50 backdrop-blur-sm py-8 mt-12">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; 2024 MelonTiers. Not affiliated with Mojang Studios.
+            &copy; 2024 VoidTiers. Not affiliated with Mojang Studios.
           </p>
         </div>
       </footer>

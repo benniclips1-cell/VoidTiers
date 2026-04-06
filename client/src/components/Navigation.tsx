@@ -23,10 +23,10 @@ export function Navigation({ search, onSearchChange }: { search: string, onSearc
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 rounded-lg overflow-hidden group-hover:scale-105 transition-transform duration-300">
-              <img src="/assets/logo.png" alt="MelonTiers Logo" className="w-full h-full object-cover" />
+              <img src="/assets/logo.png" alt="VoidTiers Logo" className="w-full h-full object-cover" />
             </div>
             <span className="font-display font-bold text-xl tracking-tight text-white uppercase italic">
-              MELON<span className="text-primary">TIERS</span>
+              VOID<span className="text-primary">TIERS</span>
             </span>
           </Link>
 

@@ -44,7 +44,7 @@ export default function Info() {
               Rank & Tier Information
             </h1>
             <p className="text-muted-foreground text-lg">
-              Learn how points are calculated and what titles you can achieve on MelonTiers.
+              Learn how points are calculated and what titles you can achieve on VoidTiers.
             </p>
           </div>
 
@@ -108,7 +108,7 @@ export default function Info() {
       <footer className="border-t border-white/5 bg-background/50 backdrop-blur-sm py-8 mt-12">
         <div className="container mx-auto px-4 text-center">
           <p className="text-sm text-muted-foreground">
-            &copy; 2024 MelonTiers. All rights reserved.
+            &copy; 2024 VoidTiers. All rights reserved.
           </p>
         </div>
       </footer>
