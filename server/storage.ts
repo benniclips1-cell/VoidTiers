@@ -87,8 +87,10 @@ export class DatabaseStorage implements IStorage {
       for (const rank of ranks) {
         if (!rank.minecraftName) continue; // Skip ranks without a name
 
-        if (!playersMap.has(rank.minecraftName)) {
-          playersMap.set(rank.minecraftName, {
+        const nameKey = rank.minecraftName.toLowerCase();
+
+        if (!playersMap.has(nameKey)) {
+          playersMap.set(nameKey, {
             id: rank.id, // Using the first rank ID as player ID
             username: rank.minecraftName,
             skinUrl: `https://mc-heads.net/avatar/${rank.minecraftName}`,
@@ -102,7 +104,7 @@ export class DatabaseStorage implements IStorage {
           });
         }
         
-        const player = playersMap.get(rank.minecraftName)!;
+        const player = playersMap.get(nameKey)!;
         const g = rank.gamemode?.toLowerCase();
         const gamemode = (g === 'crystal' || g === 'crytsal' || g === 'unknown') ? 'Vanilla' : (rank.gamemode || "Unknown");
         
